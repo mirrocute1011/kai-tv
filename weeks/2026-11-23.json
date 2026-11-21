@@ -1,0 +1,457 @@
+{
+  "weekStart": "2026-11-23",
+  "weekEnd": "2026-11-27",
+  "className": "1A2",
+  "source": "1A2_PHIẾU BÁO BÀI_TUẦN TỪ 23.11.2026 ĐẾN 27.11.2026.pdf + FINAL 1 REVISION GUIDE",
+  "completed": [],
+  "days": [
+    {
+      "date": "2026-11-23",
+      "label": "星期一",
+      "topics": [
+        "FINAL 1 複習週",
+        "ESL Review U4",
+        "Maths 複習 U1 數到 100：位值、比大小、奇偶",
+        "Tiếng Việt Bài 61–62",
+        "Toán Bài 13",
+        "Music"
+      ],
+      "videos": [
+        {
+          "id": "Zt78cFS5isQ",
+          "subject": "Maths",
+          "title": "The Place Value Song! | Tens and Ones",
+          "channel": "Jack Hartmann",
+          "len": "3:47",
+          "core": true,
+          "note": "U1：十位與個位"
+        },
+        {
+          "id": "q4RiCfDvsGc",
+          "subject": "Maths",
+          "title": "Mrs. Alligator Can Chomp | Greater Than and Less Than",
+          "channel": "Jack Hartmann",
+          "len": "3:19",
+          "core": true,
+          "note": "U1：> < = 鱷魚嘴巴吃大的"
+        },
+        {
+          "id": "vcUyDAO1Fk0",
+          "subject": "ESL",
+          "title": "Sun, Moon, and Stars | Songs for Kids",
+          "channel": "The Singing Walrus",
+          "len": "3:41",
+          "core": true,
+          "note": "U4 複習"
+        },
+        {
+          "id": "jxl28KQOHy4",
+          "subject": "ESL",
+          "title": "Adding '-ed' | Past Tense Verbs",
+          "channel": "Nessy",
+          "len": "2:18",
+          "core": true,
+          "note": "U4：played / watched / climbed"
+        },
+        {
+          "id": "pvYjZiQcFq4",
+          "subject": "Tiếng Việt",
+          "title": "Tiếng Việt 1 KNTT Bài 61: ong ông ung ưng",
+          "channel": "Lớp Cô Giang",
+          "len": "14:58",
+          "core": true
+        },
+        {
+          "id": "Lyf8J16uqwA",
+          "subject": "Tiếng Việt",
+          "title": "Tiếng Việt 1 KNTT Bài 62: iêc iên iêp",
+          "channel": "Lớp Cô Giang",
+          "len": "13:42",
+          "core": false
+        },
+        {
+          "id": "3idLmqvghkY",
+          "subject": "Maths",
+          "title": "Odd Side Story & Odds and Evens | Numberblocks",
+          "channel": "Numberblocks",
+          "len": "9:10",
+          "core": false,
+          "note": "U1：奇數偶數"
+        },
+        {
+          "id": "HoSX5C_sw58",
+          "subject": "Toán",
+          "title": "Toán lớp 1 KNTT Bài 13: Luyện tập chung (Tiết 1)",
+          "channel": "CÔ THU",
+          "len": "13:40",
+          "core": false
+        },
+        {
+          "id": "MCbu-2GkxR0",
+          "subject": "Music",
+          "title": "Chào người bạn mới đến (Hát mẫu) - Âm nhạc lớp 1",
+          "channel": "Thanh Tân Music",
+          "len": "2:15",
+          "core": false,
+          "note": "音樂課聆聽曲"
+        },
+        {
+          "id": "htZw-4yIq6w",
+          "subject": "Music",
+          "title": "It's a Small World | Disney Junior",
+          "channel": "Disney Jr.",
+          "len": "1:40",
+          "core": false
+        },
+        {
+          "id": "IYLTc3tGdzc",
+          "subject": "Music",
+          "title": "Au clair de la lune",
+          "channel": "Comptines et chansons",
+          "len": "2:14",
+          "core": false,
+          "note": "雙手練習"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "label": "星期二",
+      "topics": [
+        "放假：越南文化日 🇻🇳",
+        "在家自主複習：Maths U2 形狀／對稱／分數",
+        "ESL U2 工作、方位介系詞"
+      ],
+      "videos": [
+        {
+          "id": "guNdJ5MtX1A",
+          "subject": "Maths",
+          "title": "3D Shapes Song",
+          "channel": "The Singing Walrus",
+          "len": "3:11",
+          "core": true,
+          "note": "U2：cube / sphere / cylinder / cone"
+        },
+        {
+          "id": "SJlhywRfvh8",
+          "subject": "Maths",
+          "title": "Symmetry Song for Kids | Lines of Symmetry",
+          "channel": "Numberock",
+          "len": "3:09",
+          "core": true,
+          "note": "U2：對稱線 vertical / horizontal"
+        },
+        {
+          "id": "ckKQclquAXU",
+          "subject": "ESL",
+          "title": "Jobs Song for Kids | What Do You Do?",
+          "channel": "Fun Kids English",
+          "len": "2:52",
+          "core": true,
+          "note": "U2：People in your neighbourhood / Jobs"
+        },
+        {
+          "id": "DHb4-CCif7U",
+          "subject": "ESL",
+          "title": "On In Under By Song",
+          "channel": "Maple Leaf Learning",
+          "len": "1:23",
+          "core": true,
+          "note": "U2：Saying where things are"
+        },
+        {
+          "id": "1nJ5VbyD6tY",
+          "subject": "Maths",
+          "title": "2D Shapes Song",
+          "channel": "Hopscotch Songs",
+          "len": "3:17",
+          "core": false
+        },
+        {
+          "id": "Z3SyYL60ELQ",
+          "subject": "Maths",
+          "title": "Fractions for Kids (Halves & Fourths) with Shapes",
+          "channel": "Khan Academy Kids",
+          "len": "3:11",
+          "core": false,
+          "note": "U2：half / quarter"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "label": "星期三",
+      "topics": [
+        "ESL 口試（Speaking Test）",
+        "Maths／Science FINAL 1 複習",
+        "Tiếng Việt Bài 63 iêng iêm yên",
+        "Science U1：habitats、rocks"
+      ],
+      "videos": [
+        {
+          "id": "1EJ0047E3vk",
+          "subject": "ESL",
+          "title": "Pre A1 Starters Speaking Test – Paolo",
+          "channel": "Cambridge English",
+          "len": "4:04",
+          "core": true,
+          "note": "口試長這樣：聽指令、指圖、回答名字年齡"
+        },
+        {
+          "id": "_Ir0Mc6Qilo",
+          "subject": "ESL",
+          "title": "Yes, I Can! | Animal Song",
+          "channel": "Super Simple Songs",
+          "len": "3:37",
+          "core": true,
+          "note": "U3：can / can't"
+        },
+        {
+          "id": "tuBLuIW1U70",
+          "subject": "Maths",
+          "title": "Measuring Length in Centimetres",
+          "channel": "Matholia",
+          "len": "1:38",
+          "core": true,
+          "note": "U3：cm 從 0 開始量"
+        },
+        {
+          "id": "VllTyYmv2HU",
+          "subject": "Science",
+          "title": "Plants in Different Habitats",
+          "channel": "Tiny Tutors TV",
+          "len": "4:11",
+          "core": true,
+          "note": "Science U1.2"
+        },
+        {
+          "id": "aeY0p_usYWk",
+          "subject": "Tiếng Việt",
+          "title": "Tiếng Việt 1 KNTT Bài 63: iêng iêm yên",
+          "channel": "Lớp Cô Giang",
+          "len": "13:41",
+          "core": true
+        },
+        {
+          "id": "CeuYx-AbZdo",
+          "subject": "Science",
+          "title": "Types Of Rocks | The Dr. Binocs Show",
+          "channel": "Peekaboo Kidz",
+          "len": "3:52",
+          "core": false,
+          "note": "Science U1.4 rocks"
+        },
+        {
+          "id": "Xj1ASC-TlsI",
+          "subject": "Science",
+          "title": "Animal Habitats | Animal Homes",
+          "channel": "learning junction",
+          "len": "4:08",
+          "core": false
+        },
+        {
+          "id": "tbXER6bLyu4",
+          "subject": "Maths",
+          "title": "Tally Marks Song",
+          "channel": "Eric Chandler",
+          "len": "2:42",
+          "core": false,
+          "note": "U4 複習"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "label": "星期四",
+      "topics": [
+        "ESL 口試（Speaking Test）",
+        "Science U2 forces 複習",
+        "Maths U5 加減乘",
+        "Tiếng Việt Bài 64–65 + 故事 Lửa, mưa và con hổ hung hăng"
+      ],
+      "videos": [
+        {
+          "id": "sfzD1M5mKn8",
+          "subject": "ESL",
+          "title": "Pre A1 Starters Speaking test – Tommaso",
+          "channel": "Cambridge English",
+          "len": "3:23",
+          "core": true,
+          "note": "再看一次口試流程"
+        },
+        {
+          "id": "-ozG4PFFP5A",
+          "subject": "ESL",
+          "title": "Action Verbs Song - Walk, Stomp & Jump",
+          "channel": "English Singsing",
+          "len": "4:33",
+          "core": true,
+          "note": "U3：wave / hop / nod / wiggle"
+        },
+        {
+          "id": "ZLDUrPaLQWE",
+          "subject": "Science",
+          "title": "Push and Pull for Kids | Forces in Science",
+          "channel": "Homeschool Pop",
+          "len": "5:28",
+          "core": true,
+          "note": "Science U2.1"
+        },
+        {
+          "id": "oDh2zkJW7ko",
+          "subject": "Maths",
+          "title": "Subtract by Ten: The Ones Stay the Same!",
+          "channel": "Mr. R.'s Songs for Teaching",
+          "len": "3:11",
+          "core": true,
+          "note": "U5 複習"
+        },
+        {
+          "id": "bAqHtB_oTLg",
+          "subject": "Tiếng Việt",
+          "title": "Tiếng Việt 1 KNTT Bài 64: iêt iêu yêu",
+          "channel": "Lớp Cô Giang",
+          "len": "12:55",
+          "core": true
+        },
+        {
+          "id": "ZdRz3xww_iE",
+          "subject": "Tiếng Việt",
+          "title": "Lửa, mưa và con hổ hung hăng | Kể chuyện lớp 1 (3D)",
+          "channel": "Trang Sách Tuổi Thơ",
+          "len": "3:04",
+          "core": true,
+          "note": "Bài 65 Kể chuyện"
+        },
+        {
+          "id": "q6Fa5UUt7x4",
+          "subject": "Science",
+          "title": "Changing Shape of Materials Song: Squash, Bend, Twist, Stretch",
+          "channel": "BrainySongs",
+          "len": "3:27",
+          "core": false,
+          "note": "Science U2.2"
+        },
+        {
+          "id": "xj4NLUVudTY",
+          "subject": "Science",
+          "title": "How forces make things change direction | Grade 1",
+          "channel": "ScholarNest",
+          "len": "4:43",
+          "core": false,
+          "note": "Science U2.3–2.4 speed / direction"
+        },
+        {
+          "id": "gzFbUZ8VjEg",
+          "subject": "Maths",
+          "title": "Equal Groups Multiplication Song",
+          "channel": "Numberock",
+          "len": "3:11",
+          "core": false,
+          "note": "U5.3"
+        },
+        {
+          "id": "eMOnyPxE_w8",
+          "subject": "ESL",
+          "title": "Feelings and Emotions Song for Kids",
+          "channel": "Fun Kids English",
+          "len": "3:11",
+          "core": false,
+          "note": "U3：emotions"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "label": "星期五",
+      "topics": [
+        "ESL Exam Review（讀寫 11/30、聽力 12/3）",
+        "Science U3 materials（考試 12/1）",
+        "Maths 總複習（考試 12/2）",
+        "TN&XH Bài 13 An toàn trên đường",
+        "Robotics：Vườn thú trong mơ 夢想動物園"
+      ],
+      "videos": [
+        {
+          "id": "9XwM2QLOemM",
+          "subject": "ESL",
+          "title": "Pre A1 Starters - Listening Part 1 (with answers)",
+          "channel": "Cambridge English YLE",
+          "len": "7:28",
+          "core": true,
+          "note": "聽力題型"
+        },
+        {
+          "id": "WX8HmogNyCY",
+          "subject": "ESL",
+          "title": "Head Shoulders Knees & Toes (Speeding Up)",
+          "channel": "Super Simple Songs",
+          "len": "1:54",
+          "core": true,
+          "note": "U3：body parts"
+        },
+        {
+          "id": "340MmuY_osY",
+          "subject": "Science",
+          "title": "Materials And Their Properties",
+          "channel": "ClickView",
+          "len": "3:58",
+          "core": true,
+          "note": "Science U3.2"
+        },
+        {
+          "id": "C229LUk380Q",
+          "subject": "Maths",
+          "title": "Word Problems: Add or Subtract?",
+          "channel": "MightyOwl",
+          "len": "6:54",
+          "core": true,
+          "note": "U5 應用題"
+        },
+        {
+          "id": "nKIH9vKHC9I",
+          "subject": "TN&XH",
+          "title": "TNXH lớp 1 - Bài 13 An toàn trên đường",
+          "channel": "10 Phút Học Bài TV",
+          "len": "14:01",
+          "core": true
+        },
+        {
+          "id": "LTqKxwH5Yfg",
+          "subject": "Science",
+          "title": "Natural and Man-Made | Kids Song",
+          "channel": "Zape TV",
+          "len": "2:19",
+          "core": false,
+          "note": "Science U3.1"
+        },
+        {
+          "id": "X2YgM1Zw4_E",
+          "subject": "Science",
+          "title": "How to Take Care of the Environment",
+          "channel": "Smile and Learn",
+          "len": "3:41",
+          "core": false,
+          "note": "Science U1.5"
+        },
+        {
+          "id": "7xpvoO6F0T8",
+          "subject": "Robotics",
+          "title": "大象的鼻子為什麼那麼長？",
+          "channel": "樂樂TV",
+          "len": "13:22",
+          "core": false,
+          "note": "Robotics：夢想動物園"
+        },
+        {
+          "id": "S_hUXoKYg6g",
+          "subject": "ESL",
+          "title": "Pre A1 Starters Speaking test – Rebecca",
+          "channel": "English with Cambridge",
+          "len": "3:19",
+          "core": false
+        }
+      ]
+    }
+  ]
+}
