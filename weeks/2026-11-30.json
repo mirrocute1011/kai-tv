@@ -91,11 +91,21 @@
       "label": "星期二",
       "topics": [
         "今天自然考試 🔬",
+        "ESL 聽力卷 Test 1 跟著影片作答",
         "明天數學考試：U1–U5 輕量複習",
         "Global 3.1 Active & healthy",
         "Tiếng Việt Bài 67 uôc uôt"
       ],
       "videos": [
+        {
+          "id": "MtUp6gBTMVU",
+          "subject": "ESL",
+          "title": "Starters 1 TEST 1 - Listening（老師發的第 1 份卷子）",
+          "channel": "Lớp Học Thầy Mol",
+          "len": "24:47",
+          "core": true,
+          "note": "拿著老師的 Test 1 聽力卷一起作答，影片有逐題講解"
+        },
         {
           "id": "Zt78cFS5isQ",
           "subject": "Maths",
@@ -111,7 +121,7 @@
           "title": "Symmetry Song for Kids",
           "channel": "Numberock",
           "len": "3:09",
-          "core": true,
+          "core": false,
           "note": "U2"
         },
         {
@@ -120,7 +130,7 @@
           "title": "Measuring Length in Centimetres",
           "channel": "Matholia",
           "len": "1:38",
-          "core": true,
+          "core": false,
           "note": "U3"
         },
         {
@@ -172,10 +182,20 @@
       "label": "星期三",
       "topics": [
         "今天數學考試 🔢",
+        "ESL 聽力卷 Test 2",
         "ESL 聽力考前準備（週五）",
         "Tiếng Việt Bài 68 uôn uông"
       ],
       "videos": [
+        {
+          "id": "wQteV4OtpKg",
+          "subject": "ESL",
+          "title": "Starters 1 TEST 2 - Listening（老師發的第 2 份卷子）",
+          "channel": "Lớp Học Thầy Mol",
+          "len": "23:37",
+          "core": true,
+          "note": "拿著 Test 2 卷子一起作答"
+        },
         {
           "id": "9XwM2QLOemM",
           "subject": "ESL",
@@ -224,10 +244,20 @@
       "date": "2026-12-03",
       "label": "星期四",
       "topics": [
+        "ESL 聽力卷 Test 3（明天考）",
         "ESL 聽力考前最後一天",
         "Tiếng Việt Bài 69–70 + 故事 Chuột nhà và chuột đồng"
       ],
       "videos": [
+        {
+          "id": "pxNMgr_H-do",
+          "subject": "ESL",
+          "title": "Starters 1 TEST 3 - Listening（老師發的第 3 份卷子）",
+          "channel": "Lớp Học Thầy Mol",
+          "len": "23:11",
+          "core": true,
+          "note": "拿著 Test 3 卷子一起作答，考前最後一回"
+        },
         {
           "id": "qOxgPj2kgEw",
           "subject": "ESL",
@@ -278,6 +308,15 @@
           "channel": "Super Simple Songs",
           "len": "3:37",
           "core": false
+        },
+        {
+          "id": "bEGcIGHlWvQ",
+          "subject": "ESL",
+          "title": "Starters SAMPLE TESTS Vol.1 - Listening Test 1",
+          "channel": "Lớp Học Thầy Mol",
+          "len": "22:54",
+          "core": false,
+          "note": "還有力氣就多聽一回"
         }
       ]
     },
