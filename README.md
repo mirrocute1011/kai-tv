@@ -15,6 +15,10 @@
 3. `python3 build.py YYYY-MM-DD` → 產出 `index.html`（本週）與 `dist/YYYY-MM-DD.html`（存檔）。
 4. 孩子的裝置重新整理 `index.html` 即是新的一週；上一週的星星紀錄留在瀏覽器（以週一日期分 key）。
 
+## 避免重播
+排完新一週後跑 `python3 check_repeats.py YYYY-MM-DD`，會列出該週有哪幾支是舊週看過的。
+複習週／考試週刻意重播沒關係，新單元週應該接近 0。
+
 ## 檔案
 - `template.html`：頁面模板（UI＋邏輯），一般不用動。
 - `weeks/*.json`：每週資料；每部影片欄位 `id / subject / title / channel / len / core / note`。`core:true` ＝ 今日任務（計星）；`false` ＝ 延伸觀賞。
