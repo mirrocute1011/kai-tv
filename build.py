@@ -15,6 +15,11 @@ target = (ROOT / "weeks" / f"{sys.argv[1]}.json") if len(sys.argv) > 1 else week
 week = json.loads(target.read_text(encoding="utf-8"))
 channels = json.loads((ROOT / "channels.json").read_text(encoding="utf-8"))
 phonics = json.loads((ROOT / "phonics.json").read_text(encoding="utf-8")) if (ROOT / "phonics.json").exists() else {"track": []}
+weekend = json.loads((ROOT / "weekend.json").read_text(encoding="utf-8")) if (ROOT / "weekend.json").exists() else {"zhuyin": [], "maths": [], "taiwan": []}
+for tr in ("zhuyin", "maths", "taiwan"):
+    for st in weekend.get(tr, []):
+        for key in ("main", "extra"):
+            if key in st: assert re.fullmatch(r"[\w-]{11}", st[key]["id"]), f"weekend ID 錯誤：{st}"
 for st in phonics["track"]:
     for key in ("main", "extra"):
         if key in st: assert re.fullmatch(r"[\w-]{11}", st[key]["id"]), f"phonics ID 錯誤：{st}"
@@ -31,7 +36,7 @@ for d in week["days"]:
 
 tpl = (ROOT / "template.html").read_text(encoding="utf-8")
 safe = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
-html = tpl.replace("/*__WEEK__*/", safe(week)).replace("/*__CHANNELS__*/", safe(channels)).replace("/*__PHONICS__*/", safe(phonics))
+html = tpl.replace("/*__WEEK__*/", safe(week)).replace("/*__CHANNELS__*/", safe(channels)).replace("/*__PHONICS__*/", safe(phonics)).replace("/*__WEEKEND__*/", safe(weekend))
 (ROOT / "index.html").write_text(html, encoding="utf-8")
 (ROOT / "dist").mkdir(exist_ok=True)
 (ROOT / "dist" / f"{week['weekStart']}.html").write_text(html, encoding="utf-8")

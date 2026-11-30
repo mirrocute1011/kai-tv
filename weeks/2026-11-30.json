@@ -1,0 +1,339 @@
+{
+  "weekStart": "2026-11-30",
+  "weekEnd": "2026-12-04",
+  "className": "1A2",
+  "source": "1A2_PHIẾU BÁO BÀI_TUẦN TỪ 30.11.2026 ĐẾN 04.12.2026.pdf",
+  "completed": [],
+  "days": [
+    {
+      "date": "2026-11-30",
+      "label": "星期一",
+      "topics": [
+        "FINAL 1 考試週",
+        "今天 ESL 讀寫測驗 ✍️",
+        "明天自然考試：U1–U3 輕量複習",
+        "Tiếng Việt Bài 66 uôi uôm",
+        "Toán Bài 14 立方體／長方體"
+      ],
+      "videos": [
+        {
+          "id": "Xj1ASC-TlsI",
+          "subject": "Science",
+          "title": "Animal Habitats | Animal Homes",
+          "channel": "learning junction",
+          "len": "4:08",
+          "core": true,
+          "note": "明天自然考：U1 habitats"
+        },
+        {
+          "id": "ZLDUrPaLQWE",
+          "subject": "Science",
+          "title": "Push and Pull for Kids | Forces in Science",
+          "channel": "Homeschool Pop",
+          "len": "5:28",
+          "core": true,
+          "note": "U2 forces"
+        },
+        {
+          "id": "340MmuY_osY",
+          "subject": "Science",
+          "title": "Materials And Their Properties",
+          "channel": "ClickView",
+          "len": "3:58",
+          "core": true,
+          "note": "U3 materials"
+        },
+        {
+          "id": "LTFaZzA_Z0o",
+          "subject": "Tiếng Việt",
+          "title": "Tiếng Việt 1 KNTT Bài 66: uôi uôm",
+          "channel": "Lớp Cô Giang",
+          "len": "11:04",
+          "core": true
+        },
+        {
+          "id": "TB1fkYHyKr4",
+          "subject": "Toán",
+          "title": "Toán lớp 1 KNTT Bài 14: Khối lập phương, khối hộp chữ nhật",
+          "channel": "Lớp Cô Giang",
+          "len": "11:42",
+          "core": false
+        },
+        {
+          "id": "q6Fa5UUt7x4",
+          "subject": "Science",
+          "title": "Changing Shape of Materials Song: Squash, Bend, Twist, Stretch",
+          "channel": "BrainySongs",
+          "len": "3:27",
+          "core": false
+        },
+        {
+          "id": "CeuYx-AbZdo",
+          "subject": "Science",
+          "title": "Types Of Rocks | The Dr. Binocs Show",
+          "channel": "Peekaboo Kidz",
+          "len": "3:52",
+          "core": false
+        },
+        {
+          "id": "guNdJ5MtX1A",
+          "subject": "Maths",
+          "title": "3D Shapes Song",
+          "channel": "The Singing Walrus",
+          "len": "3:11",
+          "core": false,
+          "note": "Toán Bài 14：cube / cuboid"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "label": "星期二",
+      "topics": [
+        "今天自然考試 🔬",
+        "明天數學考試：U1–U5 輕量複習",
+        "Global 3.1 Active & healthy",
+        "Tiếng Việt Bài 67 uôc uôt"
+      ],
+      "videos": [
+        {
+          "id": "Zt78cFS5isQ",
+          "subject": "Maths",
+          "title": "The Place Value Song! | Tens and Ones",
+          "channel": "Jack Hartmann",
+          "len": "3:47",
+          "core": true,
+          "note": "明天數學考：U1"
+        },
+        {
+          "id": "SJlhywRfvh8",
+          "subject": "Maths",
+          "title": "Symmetry Song for Kids",
+          "channel": "Numberock",
+          "len": "3:09",
+          "core": true,
+          "note": "U2"
+        },
+        {
+          "id": "tuBLuIW1U70",
+          "subject": "Maths",
+          "title": "Measuring Length in Centimetres",
+          "channel": "Matholia",
+          "len": "1:38",
+          "core": true,
+          "note": "U3"
+        },
+        {
+          "id": "tbXER6bLyu4",
+          "subject": "Maths",
+          "title": "Tally Marks Song",
+          "channel": "Eric Chandler",
+          "len": "2:42",
+          "core": true,
+          "note": "U4"
+        },
+        {
+          "id": "C229LUk380Q",
+          "subject": "Maths",
+          "title": "Word Problems: Add or Subtract?",
+          "channel": "MightyOwl",
+          "len": "6:54",
+          "core": true,
+          "note": "U5"
+        },
+        {
+          "id": "6SmE2-69vQU",
+          "subject": "Tiếng Việt",
+          "title": "Tiếng Việt 1 KNTT Bài 67: uôc uôt",
+          "channel": "Lớp Cô Giang",
+          "len": "10:32",
+          "core": true
+        },
+        {
+          "id": "q4RiCfDvsGc",
+          "subject": "Maths",
+          "title": "Mrs. Alligator Can Chomp | Greater Than and Less Than",
+          "channel": "Jack Hartmann",
+          "len": "3:19",
+          "core": false
+        },
+        {
+          "id": "Z3SyYL60ELQ",
+          "subject": "Maths",
+          "title": "Fractions for Kids (Halves & Fourths)",
+          "channel": "Khan Academy Kids",
+          "len": "3:11",
+          "core": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "label": "星期三",
+      "topics": [
+        "今天數學考試 🔢",
+        "ESL 聽力考前準備（週五）",
+        "Tiếng Việt Bài 68 uôn uông"
+      ],
+      "videos": [
+        {
+          "id": "9XwM2QLOemM",
+          "subject": "ESL",
+          "title": "Pre A1 Starters - Listening Part 1 (with answers)",
+          "channel": "Cambridge English YLE",
+          "len": "7:28",
+          "core": true,
+          "note": "週五聽力考：Part 1 連線題"
+        },
+        {
+          "id": "DHb4-CCif7U",
+          "subject": "ESL",
+          "title": "On In Under By Song",
+          "channel": "Maple Leaf Learning",
+          "len": "1:23",
+          "core": true,
+          "note": "聽力常考：東西在哪裡"
+        },
+        {
+          "id": "apk0eo_jpss",
+          "subject": "Tiếng Việt",
+          "title": "Tiếng Việt 1 KNTT Bài 68: uôn uông",
+          "channel": "Lớp Cô Giang",
+          "len": "10:59",
+          "core": true
+        },
+        {
+          "id": "ahZ5xyPKnQY",
+          "subject": "ESL",
+          "title": "What did you do yesterday? (Past tense) - Sing along",
+          "channel": "English Singsing",
+          "len": "3:02",
+          "core": false
+        },
+        {
+          "id": "WX8HmogNyCY",
+          "subject": "ESL",
+          "title": "Head Shoulders Knees & Toes (Speeding Up)",
+          "channel": "Super Simple Songs",
+          "len": "1:54",
+          "core": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "label": "星期四",
+      "topics": [
+        "ESL 聽力考前最後一天",
+        "Tiếng Việt Bài 69–70 + 故事 Chuột nhà và chuột đồng"
+      ],
+      "videos": [
+        {
+          "id": "qOxgPj2kgEw",
+          "subject": "ESL",
+          "title": "Pre A1 Starters - Listening Part 2 (with answers and transcript)",
+          "channel": "YLE Listening Practice",
+          "len": "5:34",
+          "core": true,
+          "note": "Part 2：聽名字與數字拼寫"
+        },
+        {
+          "id": "eMOnyPxE_w8",
+          "subject": "ESL",
+          "title": "Feelings and Emotions Song for Kids",
+          "channel": "Fun Kids English",
+          "len": "3:11",
+          "core": true,
+          "note": "聽力常考：情緒與顏色"
+        },
+        {
+          "id": "-MOZiUIlrug",
+          "subject": "Tiếng Việt",
+          "title": "Tiếng Việt 1 KNTT Bài 69: ươi ươu",
+          "channel": "Lớp Cô Giang",
+          "len": "11:23",
+          "core": true
+        },
+        {
+          "id": "9C4iclF4Cso",
+          "subject": "Tiếng Việt",
+          "title": "Kể chuyện: Chuột Nhà Và Chuột Đồng",
+          "channel": "Cô Liên Channel",
+          "len": "3:22",
+          "core": true,
+          "note": "Bài 70 Kể chuyện"
+        },
+        {
+          "id": "02N-7tToLkM",
+          "subject": "ESL",
+          "title": "Pre A1 Starters - Listening Part 2 (#3)",
+          "channel": "YLE Listening Practice",
+          "len": "5:09",
+          "core": false
+        },
+        {
+          "id": "_Ir0Mc6Qilo",
+          "subject": "ESL",
+          "title": "Yes, I Can! | Animal Song",
+          "channel": "Super Simple Songs",
+          "len": "3:37",
+          "core": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "label": "星期五",
+      "topics": [
+        "今天 ESL 聽力考試 🎧 考完就輕鬆了！",
+        "HĐTN Bài 9 防止被欺負",
+        "Toán Bài 15 空間方位",
+        "TN&XH Bài 13 交通安全"
+      ],
+      "videos": [
+        {
+          "id": "Ikvp2WejEq0",
+          "subject": "HĐTN",
+          "title": "HĐTN lớp 1 - Bài 9 Phòng tránh bị bắt nạt",
+          "channel": "TH Đô thị Sài Đồng",
+          "len": "5:58",
+          "core": true,
+          "note": "防止被欺負：說不、走開、告訴大人"
+        },
+        {
+          "id": "dGMIbMk2am4",
+          "subject": "Toán",
+          "title": "Toán lớp 1 KNTT Bài 15: Vị trí, định hướng trong không gian (Tiết 1)",
+          "channel": "CÔ THU",
+          "len": "10:01",
+          "core": true,
+          "note": "trên / dưới / trái / phải"
+        },
+        {
+          "id": "nKIH9vKHC9I",
+          "subject": "TN&XH",
+          "title": "TNXH lớp 1 - Bài 13 An toàn trên đường",
+          "channel": "10 Phút Học Bài TV",
+          "len": "14:01",
+          "core": false
+        },
+        {
+          "id": "1pXU83ne6CM",
+          "subject": "Global",
+          "title": "Be Active | Kids Exercise Song",
+          "channel": "Jools TV",
+          "len": "3:32",
+          "core": false
+        },
+        {
+          "id": "7xpvoO6F0T8",
+          "subject": "Robotics",
+          "title": "大象的鼻子為什麼那麼長？",
+          "channel": "樂樂TV",
+          "len": "13:22",
+          "core": false
+        }
+      ]
+    }
+  ]
+}

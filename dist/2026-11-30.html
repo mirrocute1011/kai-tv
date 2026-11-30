@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kai TV · 每週學習影音</title>
+<link rel="preconnect" href="https://i.ytimg.com">
+<style>
+:root{
+  --bg:#0f0f0f; --panel:#181818; --panel2:#212121; --line:#303030; --txt:#f1f1f1; --muted:#aaaaaa;
+  --red:#ff0033; --star:#ffd54a; --ok:#2ecc71;
+  --esl:#e53935; --maths:#fb8c00; --science:#43a047; --global:#1e88e5; --music:#8e24aa; --tv:#d81b60; --toan:#f4511e; --tnxh:#00897b; --robot:#3949ab;
+  --r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Sans TC","Roboto","Segoe UI",system-ui,sans-serif;font-size:15px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none!important}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:20;height:60px;display:flex;align-items:center;gap:14px;padding:0 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;letter-spacing:-.5px;cursor:pointer;user-select:none}
+.logo .play{width:34px;height:24px;background:var(--red);border-radius:7px;position:relative}
+.logo .play::after{content:"";position:absolute;left:13px;top:6px;border-left:11px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.spacer{flex:1}
+.week{color:var(--muted);font-size:13px}
+.starbox{display:flex;align-items:center;gap:6px;background:var(--panel2);border-radius:999px;padding:6px 14px;font-weight:700;font-size:17px}
+.starbox .s{font-size:20px}
+.gear{background:none;border:0;color:var(--muted);font-size:22px;padding:4px 6px;border-radius:50%}
+.gear:hover{background:var(--panel2);color:#fff}
+
+/* ---------- layout ---------- */
+.wrap{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 60px)}
+nav{border-right:1px solid var(--line);padding:12px 10px;position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto}
+nav h4{margin:14px 10px 6px;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.navitem{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:15px}
+.navitem:hover{background:var(--panel2)}
+.navitem.active{background:var(--panel2);font-weight:700}
+.navitem .ico{width:26px;text-align:center;font-size:18px}
+.navitem .badge{margin-left:auto;font-size:12px;color:var(--muted)}
+.navitem .badge.done{color:var(--star)}
+.navitem.today .ico::after{content:"";display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-left:-4px;vertical-align:top}
+.chdot{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff}
+
+main{padding:18px 26px 60px;min-width:0}
+.pagehead{display:flex;align-items:flex-end;gap:16px;margin:6px 0 14px;flex-wrap:wrap}
+.pagehead h1{margin:0;font-size:26px}
+.pagehead .sub{color:var(--muted);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:#ddd}
+
+.progress{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:18px}
+.bar{flex:1;height:12px;background:#2a2a2a;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb300,#ffd54a);width:0;transition:width .5s}
+.progress b{font-size:15px;white-space:nowrap}
+.progress .claim{background:var(--star);color:#222;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+h3.sec{margin:22px 0 10px;font-size:16px;color:#ddd;display:flex;align-items:center;gap:8px}
+h3.sec small{color:var(--muted);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px 14px}
+.card{cursor:pointer;border-radius:var(--r);position:relative}
+.card .thumb{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#222}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.card:hover .thumb img{transform:scale(1.04)}
+.card .len{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.85);font-size:12px;padding:2px 5px;border-radius:4px;font-weight:600}
+.card .tag{position:absolute;left:6px;top:6px;font-size:11px;font-weight:800;padding:3px 7px;border-radius:5px;color:#fff;letter-spacing:.02em}
+.card .done{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font-size:48px}
+.card .done span{filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.card .meta{display:flex;gap:10px;padding:10px 2px 0}
+.card .meta .av{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff}
+.card .t{font-weight:600;font-size:14px;line-height:1.35;max-height:2.7em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.card .c{color:var(--muted);font-size:12.5px;margin-top:3px}
+.card .n{color:#ffcf7a;font-size:12px;margin-top:2px}
+.card.core .thumb{outline:2px solid transparent}
+.card .corebadge{position:absolute;right:6px;top:6px;background:var(--star);color:#222;font-size:11px;font-weight:800;padding:3px 7px;border-radius:5px}
+
+/* ---------- player ---------- */
+.topblock{position:absolute;left:0;right:0;top:0;height:64px;z-index:4;background:transparent} /* 擋住 YouTube 標題列（點了會跳去 YouTube） */
+.pausecover{position:absolute;inset:0;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:5}
+.bigplay{width:110px;height:110px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:48px;cursor:pointer;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+body.big header, body.big nav{display:none}
+body.big .wrap{grid-template-columns:1fr}
+body.big main{padding:10px 16px}
+body.big .player{grid-template-columns:1fr}
+body.big .frame{max-height:calc(100vh - 150px);aspect-ratio:16/9;margin:0 auto;width:min(100%,calc((100vh - 150px)*16/9))}
+body.big .uplist{display:none}
+body.big .watchbar{max-width:min(100%,calc((100vh - 150px)*16/9));margin-left:auto;margin-right:auto}
+body.big .ptitle{text-align:center;font-size:18px;margin:8px 0 4px}
+body.big .prow{justify-content:center}
+.endcover{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:5;text-align:center;padding:20px}
+.endcover .big{font-size:72px}
+.endcover h2{margin:0;font-size:26px}
+.endcover p{margin:0;color:var(--muted)}
+.endcover a{color:#8ab4f8;text-decoration:underline}
+.player{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px}
+.frame{aspect-ratio:16/9;background:#000;border-radius:var(--r);overflow:hidden;position:relative}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.ptitle{font-size:20px;font-weight:700;margin:14px 0 6px}
+.prow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.prow .av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+.watchbar{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;display:flex;align-items:center;gap:14px}
+.watchbar .bar{height:10px}
+.watchbar .st{font-weight:700;min-width:120px}
+.watchbar .st.ok{color:var(--ok)}
+.btn{background:var(--panel2);border:1px solid var(--line);color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px}
+.btn:hover{background:#2c2c2c}
+.btn.primary{background:#fff;color:#111;border-color:#fff}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn.gold{background:var(--star);color:#222;border-color:var(--star)}
+.uplist .item{display:flex;gap:10px;padding:6px 0;cursor:pointer;border-radius:8px}
+.uplist .item:hover{background:var(--panel2)}
+.uplist .thumb{width:150px;flex:none;aspect-ratio:16/9;border-radius:8px;overflow:hidden;position:relative;background:#222}
+.uplist .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.uplist .t{font-size:13.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.uplist .c{font-size:12px;color:var(--muted);margin-top:3px}
+.uplist .item.now{background:var(--panel2);outline:1px solid #444}
+.uplist .done-mini{position:absolute;right:4px;bottom:4px;font-size:16px}
+
+/* ---------- rewards ---------- */
+.weekrow{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:10px 0 24px}
+.daycard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 10px;text-align:center}
+.daycard .d{font-weight:700}
+.daycard .dt{color:var(--muted);font-size:12px}
+.daycard .big{font-size:44px;margin:8px 0;filter:grayscale(1);opacity:.35}
+.daycard.got .big{filter:none;opacity:1}
+.daycard.today{outline:2px solid var(--red)}
+.ladder{display:grid;gap:10px}
+.rung{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}
+.rung .need{font-size:22px;min-width:84px;font-weight:800}
+.rung.ok{border-color:var(--star)}
+.rung .ok-t{margin-left:auto;color:var(--star);font-weight:700}
+.stat{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.stat .box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;min-width:150px}
+.stat .box b{display:block;font-size:30px}
+.stat .box span{color:var(--muted);font-size:13px}
+
+/* ---------- parent ---------- */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:92vh;overflow:auto;padding:22px 24px}
+.modal h2{margin:0 0 12px;font-size:20px}
+.modal h3{margin:20px 0 8px;font-size:15px;color:#ddd;border-top:1px solid var(--line);padding-top:16px}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+input,select,textarea{background:#111;border:1px solid #444;color:#fff;border-radius:8px;padding:8px 10px;font-size:14px;font-family:inherit}
+input[type=text],input[type=url]{min-width:220px}
+textarea{width:100%;min-height:90px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.pin{font-size:28px;letter-spacing:.4em;text-align:center;width:180px}
+.vlist{display:grid;gap:6px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px}
+.vlist .row{display:flex;align-items:center;gap:8px;font-size:13px}
+.vlist .row .t{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vlist .row.hid{opacity:.45;text-decoration:line-through}
+.small{font-size:12px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 18px;border-radius:999px;font-weight:700;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+
+/* ---------- celebrate ---------- */
+.celebrate{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6)}
+.celebrate .card2{background:linear-gradient(160deg,#fff7d6,#ffe08a);color:#3a2a00;border-radius:24px;padding:36px 44px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.celebrate .big{font-size:90px;line-height:1}
+.celebrate h2{margin:10px 0 4px;font-size:30px}
+.celebrate p{margin:0 0 18px;font-size:17px}
+.confetti{position:fixed;top:-10px;width:10px;height:16px;z-index:69;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  nav{position:static;height:auto;display:flex;gap:4px;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}
+  nav h4{display:none}
+  .navitem{flex:none;padding:8px 12px}
+  .navitem .badge{margin-left:6px}
+  .player{grid-template-columns:1fr}
+  main{padding:14px}
+  .weekrow{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .daycard .big{font-size:30px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" id="logoBtn"><span class="play"></span><span id="brandName">Kai TV</span></div>
+  <span class="week" id="weekLabel"></span>
+  <div class="spacer"></div>
+  <div class="starbox"><span class="s">⭐</span><span id="starCount">0</span></div>
+  <button class="gear" id="gearBtn" title="家長設定">⚙️</button>
+</header>
+
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script id="weekdata" type="application/json">{"weekStart": "2026-11-30", "weekEnd": "2026-12-04", "className": "1A2", "source": "1A2_PHIẾU BÁO BÀI_TUẦN TỪ 30.11.2026 ĐẾN 04.12.2026.pdf", "completed": [], "days": [{"date": "2026-11-30", "label": "星期一", "topics": ["FINAL 1 考試週", "今天 ESL 讀寫測驗 ✍️", "明天自然考試：U1–U3 輕量複習", "Tiếng Việt Bài 66 uôi uôm", "Toán Bài 14 立方體／長方體"], "videos": [{"id": "Xj1ASC-TlsI", "subject": "Science", "title": "Animal Habitats | Animal Homes", "channel": "learning junction", "len": "4:08", "core": true, "note": "明天自然考：U1 habitats"}, {"id": "ZLDUrPaLQWE", "subject": "Science", "title": "Push and Pull for Kids | Forces in Science", "channel": "Homeschool Pop", "len": "5:28", "core": true, "note": "U2 forces"}, {"id": "340MmuY_osY", "subject": "Science", "title": "Materials And Their Properties", "channel": "ClickView", "len": "3:58", "core": true, "note": "U3 materials"}, {"id": "LTFaZzA_Z0o", "subject": "Tiếng Việt", "title": "Tiếng Việt 1 KNTT Bài 66: uôi uôm", "channel": "Lớp Cô Giang", "len": "11:04", "core": true}, {"id": "TB1fkYHyKr4", "subject": "Toán", "title": "Toán lớp 1 KNTT Bài 14: Khối lập phương, khối hộp chữ nhật", "channel": "Lớp Cô Giang", "len": "11:42", "core": false}, {"id": "q6Fa5UUt7x4", "subject": "Science", "title": "Changing Shape of Materials Song: Squash, Bend, Twist, Stretch", "channel": "BrainySongs", "len": "3:27", "core": false}, {"id": "CeuYx-AbZdo", "subject": "Science", "title": "Types Of Rocks | The Dr. Binocs Show", "channel": "Peekaboo Kidz", "len": "3:52", "core": false}, {"id": "guNdJ5MtX1A", "subject": "Maths", "title": "3D Shapes Song", "channel": "The Singing Walrus", "len": "3:11", "core": false, "note": "Toán Bài 14：cube / cuboid"}]}, {"date": "2026-12-01", "label": "星期二", "topics": ["今天自然考試 🔬", "明天數學考試：U1–U5 輕量複習", "Global 3.1 Active & healthy", "Tiếng Việt Bài 67 uôc uôt"], "videos": [{"id": "Zt78cFS5isQ", "subject": "Maths", "title": "The Place Value Song! | Tens and Ones", "channel": "Jack Hartmann", "len": "3:47", "core": true, "note": "明天數學考：U1"}, {"id": "SJlhywRfvh8", "subject": "Maths", "title": "Symmetry Song for Kids", "channel": "Numberock", "len": "3:09", "core": true, "note": "U2"}, {"id": "tuBLuIW1U70", "subject": "Maths", "title": "Measuring Length in Centimetres", "channel": "Matholia", "len": "1:38", "core": true, "note": "U3"}, {"id": "tbXER6bLyu4", "subject": "Maths", "title": "Tally Marks Song", "channel": "Eric Chandler", "len": "2:42", "core": true, "note": "U4"}, {"id": "C229LUk380Q", "subject": "Maths", "title": "Word Problems: Add or Subtract?", "channel": "MightyOwl", "len": "6:54", "core": true, "note": "U5"}, {"id": "6SmE2-69vQU", "subject": "Tiếng Việt", "title": "Tiếng Việt 1 KNTT Bài 67: uôc uôt", "channel": "Lớp Cô Giang", "len": "10:32", "core": true}, {"id": "q4RiCfDvsGc", "subject": "Maths", "title": "Mrs. Alligator Can Chomp | Greater Than and Less Than", "channel": "Jack Hartmann", "len": "3:19", "core": false}, {"id": "Z3SyYL60ELQ", "subject": "Maths", "title": "Fractions for Kids (Halves & Fourths)", "channel": "Khan Academy Kids", "len": "3:11", "core": false}]}, {"date": "2026-12-02", "label": "星期三", "topics": ["今天數學考試 🔢", "ESL 聽力考前準備（週五）", "Tiếng Việt Bài 68 uôn uông"], "videos": [{"id": "9XwM2QLOemM", "subject": "ESL", "title": "Pre A1 Starters - Listening Part 1 (with answers)", "channel": "Cambridge English YLE", "len": "7:28", "core": true, "note": "週五聽力考：Part 1 連線題"}, {"id": "DHb4-CCif7U", "subject": "ESL", "title": "On In Under By Song", "channel": "Maple Leaf Learning", "len": "1:23", "core": true, "note": "聽力常考：東西在哪裡"}, {"id": "apk0eo_jpss", "subject": "Tiếng Việt", "title": "Tiếng Việt 1 KNTT Bài 68: uôn uông", "channel": "Lớp Cô Giang", "len": "10:59", "core": true}, {"id": "ahZ5xyPKnQY", "subject": "ESL", "title": "What did you do yesterday? (Past tense) - Sing along", "channel": "English Singsing", "len": "3:02", "core": false}, {"id": "WX8HmogNyCY", "subject": "ESL", "title": "Head Shoulders Knees & Toes (Speeding Up)", "channel": "Super Simple Songs", "len": "1:54", "core": false}]}, {"date": "2026-12-03", "label": "星期四", "topics": ["ESL 聽力考前最後一天", "Tiếng Việt Bài 69–70 + 故事 Chuột nhà và chuột đồng"], "videos": [{"id": "qOxgPj2kgEw", "subject": "ESL", "title": "Pre A1 Starters - Listening Part 2 (with answers and transcript)", "channel": "YLE Listening Practice", "len": "5:34", "core": true, "note": "Part 2：聽名字與數字拼寫"}, {"id": "eMOnyPxE_w8", "subject": "ESL", "title": "Feelings and Emotions Song for Kids", "channel": "Fun Kids English", "len": "3:11", "core": true, "note": "聽力常考：情緒與顏色"}, {"id": "-MOZiUIlrug", "subject": "Tiếng Việt", "title": "Tiếng Việt 1 KNTT Bài 69: ươi ươu", "channel": "Lớp Cô Giang", "len": "11:23", "core": true}, {"id": "9C4iclF4Cso", "subject": "Tiếng Việt", "title": "Kể chuyện: Chuột Nhà Và Chuột Đồng", "channel": "Cô Liên Channel", "len": "3:22", "core": true, "note": "Bài 70 Kể chuyện"}, {"id": "02N-7tToLkM", "subject": "ESL", "title": "Pre A1 Starters - Listening Part 2 (#3)", "channel": "YLE Listening Practice", "len": "5:09", "core": false}, {"id": "_Ir0Mc6Qilo", "subject": "ESL", "title": "Yes, I Can! | Animal Song", "channel": "Super Simple Songs", "len": "3:37", "core": false}]}, {"date": "2026-12-04", "label": "星期五", "topics": ["今天 ESL 聽力考試 🎧 考完就輕鬆了！", "HĐTN Bài 9 防止被欺負", "Toán Bài 15 空間方位", "TN&XH Bài 13 交通安全"], "videos": [{"id": "Ikvp2WejEq0", "subject": "HĐTN", "title": "HĐTN lớp 1 - Bài 9 Phòng tránh bị bắt nạt", "channel": "TH Đô thị Sài Đồng", "len": "5:58", "core": true, "note": "防止被欺負：說不、走開、告訴大人"}, {"id": "dGMIbMk2am4", "subject": "Toán", "title": "Toán lớp 1 KNTT Bài 15: Vị trí, định hướng trong không gian (Tiết 1)", "channel": "CÔ THU", "len": "10:01", "core": true, "note": "trên / dưới / trái / phải"}, {"id": "nKIH9vKHC9I", "subject": "TN&XH", "title": "TNXH lớp 1 - Bài 13 An toàn trên đường", "channel": "10 Phút Học Bài TV", "len": "14:01", "core": false}, {"id": "1pXU83ne6CM", "subject": "Global", "title": "Be Active | Kids Exercise Song", "channel": "Jools TV", "len": "3:32", "core": false}, {"id": "7xpvoO6F0T8", "subject": "Robotics", "title": "大象的鼻子為什麼那麼長？", "channel": "樂樂TV", "len": "13:22", "core": false}]}]}</script>
+<script id="channeldata" type="application/json">{"channels": [{"name": "Numberblocks", "handle": "numberblocks", "channelId": "UC_qs3c0ehDvZkbiEbOj6Drg", "subject": "Maths", "color": "#ff7a00"}, {"name": "Blippi", "handle": "@Blippi", "channelId": "UCx3RchaoRFpDpB60x7xRREw", "subject": "Global", "color": "#1e88e5"}, {"name": "樂樂TV", "handle": "@XIAOXINGXING-樂樂TV", "channelId": "UCtWocEKhgpEffPDlwwozK9Q", "subject": "Science", "color": "#43a047"}, {"name": "Alphablocks", "handle": "@officialalphablocks", "channelId": "UC0fXNmjDoC7ckPyT6qM8Urw", "subject": "ESL", "color": "#e53935"}]}</script>
+<script id="phonicsdata" type="application/json">{"startDate": "2026-11-18", "note": "每個上課日（週一至週五）推進一步；main 算今日任務，extra 為同主題加練（不計星）。順序：字母音 → CVC 拼讀 → ck/ff/ll/ss → 雙字母 ng/sh/ch/th → 長母音字母組 → Magic e → r 控制母音。", "track": [{"stage": "字母音 Letter sounds", "focus": "s a t i p n", "main": {"id": "4icYb-aTw9A", "title": "Jolly Phonics Songs Group 1: s, a, t, i, p, n", "channel": "Jolly Learning", "len": "1:22"}, "extra": {"id": "BScgKbbxObk", "title": "A–Z | Alphablocks S1 E1", "channel": "Alphablocks", "len": "3:00"}}, {"stage": "字母音 Letter sounds", "focus": "s-a-t 拼出第一個字", "main": {"id": "3AhlKcSPhec", "title": "Word Magic | SATP & INMD", "channel": "Alphablocks", "len": "4:29"}, "extra": {"id": "6KRC95505Ss", "title": "Word Magic S-A-T (Red Level Step 1)", "channel": "Alphablocks", "len": "2:02"}}, {"stage": "字母音 Letter sounds", "focus": "t-o-p", "main": {"id": "8j2sPgWVSkY", "title": "Top | Alphablocks S1 E2", "channel": "Alphablocks", "len": "3:00"}, "extra": {"id": "ctdjYrzS_ck", "title": "Alphablocks Level One | Letter Sounds SATP", "channel": "Alphablocks", "len": "9:31"}}, {"stage": "字母音 Letter sounds", "focus": "ck e h r m d", "main": {"id": "Gx3FBlNBr-0", "title": "Jolly Phonics Songs Group 2: ck, e, h, r, m, d", "channel": "Jolly Learning", "len": "1:46"}, "extra": {"id": "LvNVYR6NqFc", "title": "The Cat Sat on the Mat | Sing Along", "channel": "Alphablocks", "len": "4:35"}}, {"stage": "CVC 拼讀", "focus": "短母音 e：p-e-n", "main": {"id": "WhwK6kkU8kE", "title": "Pen | Alphablocks S2 E7", "channel": "Alphablocks", "len": "5:00"}, "extra": {"id": "-FcJYS-TAZE", "title": "Cat | Alphablocks S2 E6", "channel": "Alphablocks", "len": "5:00"}}, {"stage": "字母音 Letter sounds", "focus": "g o u l f b", "main": {"id": "yNR5riB5Hnk", "title": "Jolly Phonics Songs Group 3: g, o, u, l, f, b", "channel": "Jolly Learning", "len": "1:21"}, "extra": {"id": "ZYiJ6C-lRcE", "title": "Bus | Alphablocks S1 E13", "channel": "Alphablocks", "len": "3:01"}}, {"stage": "CVC 拼讀", "focus": "短母音 o：d-o-t", "main": {"id": "AxtezuHwN1I", "title": "Dot | Alphablocks S2 E16", "channel": "Alphablocks", "len": "5:00"}, "extra": {"id": "Htz0n4v6ONM", "title": "Fox | Alphablocks S1 E11", "channel": "Alphablocks", "len": "3:01"}}, {"stage": "CVC 拼讀", "focus": "短母音 u：u-p", "main": {"id": "zC58riBLaN8", "title": "Up | Alphablocks S2 E8", "channel": "Alphablocks", "len": "5:00"}}, {"stage": "CVC 拼讀", "focus": "短母音 i：i-n", "main": {"id": "0MjuWvjxiLw", "title": "In | Alphablocks S2 E2", "channel": "Alphablocks", "len": "5:00"}}, {"stage": "CVC 拼讀", "focus": "短母音 a：m-a-n", "main": {"id": "jbqrO5oLrY8", "title": "Man | Alphablocks S2 E3", "channel": "Alphablocks", "len": "5:00"}}, {"stage": "CVC 拼讀", "focus": "-at 字族：cat / hat / sat", "main": {"id": "wkilk-cpxDs", "title": "CVC Words with the letter A and T", "channel": "Alphablocks", "len": "8:02"}}, {"stage": "CVC 拼讀", "focus": "三音拼合 blending", "main": {"id": "mcpyG20kyno", "title": "Letter Blending Song | Learn to Read CVC Words", "channel": "ABCmouse", "len": "4:12"}, "extra": {"id": "M1S9y-xO7eQ", "title": "Everybody's Reading Now - CVC Phonics Song", "channel": "KidsTV123", "len": "5:37"}}, {"stage": "字尾", "focus": "ck：kick / sock", "main": {"id": "LjBEBnV2t6U", "title": "Alphablocks Level One | Letter Sounds CK", "channel": "Alphablocks", "len": "4:06"}, "extra": {"id": "GdSbVpVC04M", "title": "Kick | Alphablocks S2 E21", "channel": "Alphablocks", "len": "5:00"}}, {"stage": "字尾", "focus": "ff ll ss：off / bell / hiss", "main": {"id": "K-0TUXSakTk", "title": "Alphablocks Level Two | Letter Sounds FF LL SS", "channel": "Alphablocks", "len": "6:47"}}, {"stage": "雙字母 Digraphs", "focus": "z w ng v oo", "main": {"id": "W0YxU5W4NRk", "title": "Jolly Phonics Songs Group 5: z, w, ng, v, oo", "channel": "Jolly Learning", "len": "1:24"}, "extra": {"id": "dhlo9JnP5H4", "title": "The 'NG' Team", "channel": "Alphablocks", "len": "6:40"}}, {"stage": "雙字母 Digraphs", "focus": "y x ch sh th", "main": {"id": "QLT6ZAWCRfA", "title": "Jolly Phonics Songs Group 6: y, x, ch, sh, th", "channel": "Jolly Learning", "len": "1:33"}}, {"stage": "雙字母 Digraphs", "focus": "sh / ch", "main": {"id": "2ncQwQZJ47E", "title": "SH and CH Teams!", "channel": "Alphablocks", "len": "7:29"}}, {"stage": "雙字母 Digraphs", "focus": "ch：champ", "main": {"id": "HfO-71tBFjA", "title": "Champ | Alphablocks S3 E11", "channel": "Alphablocks", "len": "5:01"}}, {"stage": "雙字母 Digraphs", "focus": "sh：shop", "main": {"id": "PH-VaGj3B2A", "title": "Shop | Alphablocks S6 E2", "channel": "Alphablocks", "len": "5:00"}}, {"stage": "雙字母 Digraphs", "focus": "th + ng：thing", "main": {"id": "7uwgHxH2H20", "title": "Word Magic TH-I-NG Song", "channel": "Alphablocks", "len": "2:19"}}, {"stage": "長母音 Letter teams", "focus": "ai j oa ie ee or", "main": {"id": "L2bFqMu3W-g", "title": "Jolly Phonics Songs Group 4: ai, j, oa, ie, ee, or", "channel": "Jolly Learning", "len": "1:08"}}, {"stage": "長母音 Letter teams", "focus": "ai / ay / a_e", "main": {"id": "OXeXKT6a1Os", "title": "Learn to Read AY, AI and A_E", "channel": "Alphablocks", "len": "2:13"}, "extra": {"id": "5RDJx9_7A7A", "title": "Train | Alphablocks S3 E14", "channel": "Alphablocks", "len": "5:01"}}, {"stage": "長母音 Letter teams", "focus": "ee / ea / e_e", "main": {"id": "IaJRK12WeWQ", "title": "Beep | Alphablocks S3 E15", "channel": "Alphablocks", "len": "5:01"}, "extra": {"id": "cjjgRmzFZro", "title": "Learn to Read EE, EA and E_E", "channel": "Alphablocks", "len": "1:34"}}, {"stage": "長母音 Letter teams", "focus": "igh：tight / light / night", "main": {"id": "XckB4gkaO9s", "title": "Tightrope | Alphablocks S3 E16", "channel": "Alphablocks", "len": "5:01"}, "extra": {"id": "cmR7Dk-f8xc", "title": "Word Magic T-IGH-T", "channel": "Alphablocks", "len": "1:25"}}, {"stage": "長母音 Letter teams", "focus": "oa / ow / o_e", "main": {"id": "fKPEq1C1zvY", "title": "Toad | Alphablocks S3 E17", "channel": "Alphablocks", "len": "5:01"}, "extra": {"id": "VTNG-HglpU4", "title": "Learn to Read OW, OE, OA and O_E", "channel": "Alphablocks", "len": "2:52"}}, {"stage": "長母音 Letter teams", "focus": "oo：book / moon", "main": {"id": "9umSAnbbM7Q", "title": "Book | Alphablocks S3 E18", "channel": "Alphablocks", "len": "5:01"}}, {"stage": "Magic e", "focus": "a_e / i_e / o_e", "main": {"id": "xOE4C0dztxE", "title": "Magic | Alphablocks S1 E17", "channel": "Alphablocks", "len": "3:01"}, "extra": {"id": "c3oA4wfUBak", "title": "Nessy Reading Strategy | Magic E", "channel": "Nessy", "len": "1:35"}}, {"stage": "Magic e", "focus": "複習唱一唱", "main": {"id": "Qp0OZvXj5ko", "title": "Sing-along | Magic E", "channel": "Alphablocks", "len": "1:20"}, "extra": {"id": "yuSHxrSNB8o", "title": "Long Vowels: Long I", "channel": "Alphablocks", "len": "4:42"}}, {"stage": "r 控制母音", "focus": "qu ou oi ue er ar", "main": {"id": "QIKcuJFh7zw", "title": "Jolly Phonics Songs Group 7: qu, ou, oi, ue, er, ar", "channel": "Jolly Learning", "len": "1:24"}}, {"stage": "r 控制母音", "focus": "ar：card / star", "main": {"id": "ENMXuyBT6N8", "title": "Card | Alphablocks S3 E20", "channel": "Alphablocks", "len": "5:01"}}, {"stage": "r 控制母音", "focus": "ar or oi ur ow", "main": {"id": "EeEch_XJrWc", "title": "Alphablocks Level Three | Letter Teams AR OR OI UR OW", "channel": "Alphablocks", "len": "5:44"}}, {"stage": "總複習", "focus": "CVC 大複習", "main": {"id": "Y7ClQc_4Txg", "title": "CVC Words | Learn to Read", "channel": "Alphablocks", "len": "16:21"}}]}</script>
+<script id="weekenddata" type="application/json">{"startDate": "2026-12-05", "note": "每個週六、週日推進一步：注音 + 數學 + 台灣人文 各一部為任務；extra 為加看。來源以台灣官方／教育頻道為主：小公視、YOYOTV、小行星樂樂TV、巧虎TV、小黑啤、Numberblocks。", "zhuyin": [{"focus": "37 個注音總覽（歌）", "main": {"id": "TGapwPPxTDY", "title": "《ㄅㄆㄇㄈㄉㄊㄋㄌㄍ》注音符號歌 MV", "channel": "小黑啤 BEELU", "len": "2:31"}, "extra": {"id": "cX4dYtBKpYE", "title": "巧連智【注音樂園】注音符號歌", "channel": "巧虎TV", "len": "0:34"}}, {"focus": "ㄅㄆㄇㄈ 唸謠", "main": {"id": "R319JKLHOKQ", "title": "跟著樂樂動一動，用唸謠學會注音「ㄅㄆㄇㄈ」", "channel": "樂樂TV", "len": "8:28"}}, {"focus": "ㄅㄆㄇㄈ 認字", "main": {"id": "B8op1RZGFpo", "title": "巧虎【聰明小學堂】注音樂園 ㄅㄆㄇㄈ", "channel": "巧虎TV", "len": "2:18"}, "extra": {"id": "Z9SPO_Gtmgk", "title": "注音奇幻樂園：ㄅㄆㄇㄈ 獅子國王的注音派對", "channel": "巧虎TV", "len": "1:50"}}, {"focus": "37 個符號＋嘴型", "main": {"id": "Q0pAXgUwK_4", "title": "國語 注音符號 情境式教學動畫", "channel": "尼西數位", "len": "8:04"}}, {"focus": "ㄐㄑㄒ", "main": {"id": "2OPDbJ82dws", "title": "【注音樂園】ㄐㄑㄒ", "channel": "巧虎TV", "len": "4:59"}}, {"focus": "ㄗㄘㄙ", "main": {"id": "gA28Cxp3tMA", "title": "【注音樂園2】ㄗㄘㄙ", "channel": "巧虎TV", "len": "4:59"}}, {"focus": "ㄧㄨㄩ", "main": {"id": "yySwSOpUceQ", "title": "【注音樂園】ㄧㄨㄩ", "channel": "巧虎TV", "len": "4:51"}, "extra": {"id": "ifN2_cXQJjc", "title": "巧虎【注音】機智的ㄩ小魚", "channel": "巧虎TV", "len": "4:22"}}, {"focus": "ㄞㄟㄠㄡ", "main": {"id": "1bjyS2e1hHU", "title": "【注音樂園】ㄞㄟㄠㄡ", "channel": "巧虎TV", "len": "3:51"}}, {"focus": "拼音：聲母＋韻母", "main": {"id": "PeCf8nE0q4E", "title": "【注音樂園】拼音小達人", "channel": "巧虎TV", "len": "4:53"}}, {"focus": "拼音練習", "main": {"id": "P8FBCcLVgGs", "title": "【拼音一級棒】好朋友樂隊", "channel": "巧虎TV", "len": "6:24"}, "extra": {"id": "fQL2kqaubP0", "title": "巧虎【聰明小學堂】注音餐廳開張嘍", "channel": "巧虎TV", "len": "4:42"}}, {"focus": "拼音故事", "main": {"id": "cOQ5rI5xNdk", "title": "兒童拼音趴，跟著樂樂學拼音（溫美玉×魏瑛娟）", "channel": "樂樂TV", "len": "17:56"}}, {"focus": "注音兒歌 聽讀跳寫", "main": {"id": "S7DmWaK34dw", "title": "兒童注音讀寫趴：注音兒歌", "channel": "樂樂TV", "len": "8:23"}}, {"focus": "注音綜合", "main": {"id": "Hb-U9Nsh7C0", "title": "兒童注音讀寫趴：魔法貓擀麵，注音學習的最後一哩路", "channel": "樂樂TV", "len": "5:58"}, "extra": {"id": "WZGGk_n40BY", "title": "巧虎【聰明小學堂】注音料理時間", "channel": "巧虎TV", "len": "6:19"}}, {"focus": "總複習（歌）", "main": {"id": "S-H3WJNbf0A", "title": "注音歌ㄅㄆㄇ（小星星改編）", "channel": "FOOD超人兒童頻道", "len": "1:51"}, "extra": {"id": "5SG8siggNfI", "title": "【注音樂園】熊大廚的派對", "channel": "巧虎TV", "len": "4:10"}}], "maths": [{"focus": "形狀派對", "main": {"id": "__OFFA-wRdY", "title": "Shape Party | Numberblocks S6 E6", "channel": "Numberblocks", "len": "4:45"}}, {"focus": "從 1 開始", "main": {"id": "jVeYnCehEFE", "title": "One | Numberblocks S1 E1", "channel": "Numberblocks", "len": "5:05"}, "extra": {"id": "SkuHXMiJwFw", "title": "The Two Tree | Numberblocks S2 E13", "channel": "Numberblocks", "len": "5:05"}}, {"focus": "加法（台灣國小兒歌）", "main": {"id": "H4JCG5lbk7k", "title": "【國小數學兒歌】加法好好玩 1+1=2", "channel": "好生活", "len": "3:09"}}, {"focus": "減法", "main": {"id": "LFY7CK0V8ak", "title": "Subtraction Somersaults | Numberblocks S8 E14", "channel": "Numberblocks", "len": "4:30"}}, {"focus": "十位與個位", "main": {"id": "Zt78cFS5isQ", "title": "The Place Value Song! | Tens and Ones", "channel": "Jack Hartmann", "len": "3:47"}, "extra": {"id": "mtcTEOWcPTA", "title": "Heroes with Zeroes | Numberblocks S5 E28", "channel": "Numberblocks", "len": "4:35"}}, {"focus": "奇數偶數", "main": {"id": "3idLmqvghkY", "title": "Odd Side Story & Odds and Evens | Numberblocks", "channel": "Numberblocks", "len": "9:10"}}, {"focus": "2 的倍數", "main": {"id": "ASqztaA0j5A", "title": "Count in 2s | Numberblocks", "channel": "Numberblocks", "len": "5:55"}}, {"focus": "乘法入門", "main": {"id": "UglDhUBsj0k", "title": "The Rings of Unity | Numberblocks S8 E29", "channel": "Numberblocks", "len": "4:54"}, "extra": {"id": "ySWnCWlF5TA", "title": "Multiplication for Kids Level 2", "channel": "Numberblocks", "len": "9:23"}}, {"focus": "樂樂數學動畫課", "main": {"id": "xrH00qp709Q", "title": "《兒童數學動畫課》跟著樂樂與奇奇一起學數學", "channel": "樂樂TV", "len": "13:23"}}, {"focus": "分數", "main": {"id": "362JVVvgYPE", "title": "Fractions! | Mini Math Movies", "channel": "Scratch Garden", "len": "6:42"}}, {"focus": "測量", "main": {"id": "2wUsdsae0ro", "title": "Measuring! | Mini Math Movies", "channel": "Scratch Garden", "len": "7:44"}}, {"focus": "統計", "main": {"id": "zF_dBk8EPDk", "title": "Data! | Mini Math Movies", "channel": "Scratch Garden", "len": "8:13"}}, {"focus": "1–20 乘法", "main": {"id": "lTyhp1BPNcI", "title": "Let's Multiply 1 to 20! | Numberblocks", "channel": "Numberblocks", "len": "18:08"}}, {"focus": "形狀總複習", "main": {"id": "fkYNQ-_Xck8", "title": "Explore Shapes Compilation | Numberblocks", "channel": "Numberblocks", "len": "26:49"}, "extra": {"id": "SVWo8e0E0ks", "title": "The Treasure of Hexagon Island | Numberblocks", "channel": "Numberblocks", "len": "19:54"}}], "taiwan": [{"focus": "我的故鄉台灣", "main": {"id": "1573NzZws30", "title": "【YOYO點點名】我的故鄉台灣（香蕉哥哥）", "channel": "YOYOTV", "len": "11:44"}}, {"focus": "故宮", "main": {"id": "2q322K6bWUU", "title": "【樂樂探險去】故宮裡有皇帝的玩具？故宮尋寶大冒險", "channel": "樂樂TV", "len": "13:56"}}, {"focus": "台灣的縣市", "main": {"id": "dGocYpME-L4", "title": "【認識台灣的縣市】小小地理家 第45集", "channel": "YOYOTV", "len": "20:34"}}, {"focus": "鹿港老街", "main": {"id": "YLVwnGM97nI", "title": "【樂樂探險去】鹿港摸乳巷是什麼？鹿港老街探險", "channel": "樂樂TV", "len": "16:28"}}, {"focus": "布袋戲", "main": {"id": "jKh_gp68nYI", "title": "【樂樂探險去】布袋戲偶怎麼動起來？台北偶戲館探險", "channel": "樂樂TV", "len": "13:47"}}, {"focus": "野柳", "main": {"id": "yc9T2SSkG98", "title": "野柳女王的樂園【下課花路米 1451】", "channel": "小公視", "len": "23:51"}}, {"focus": "台灣五大地形", "main": {"id": "3BgUAzK8a0o", "title": "【台灣的五大地形介紹】小小地理家 第8集", "channel": "YOYOTV", "len": "21:25"}}, {"focus": "兩廳院", "main": {"id": "h4uhidbEYk8", "title": "【樂樂探險去】音樂廳裡藏著巨大樂器？國家兩廳院探險", "channel": "樂樂TV", "len": "17:03"}}, {"focus": "台灣景點", "main": {"id": "OQKdwikFXGg", "title": "玩遊戲發現臺灣景點！樂樂心心帶你探險闖關", "channel": "樂樂TV", "len": "9:39"}}, {"focus": "過年", "main": {"id": "QRepoN_yGHg", "title": "妖果動一動{台灣節慶}歡歡喜喜過新年", "channel": "小公視", "len": "3:10"}, "extra": {"id": "w2R5umhjphg", "title": "【聽故事過節】過年貼春聯、放鞭炮，嚇得年獸快快跑", "channel": "樂樂TV", "len": "3:35"}}, {"focus": "陽明山火山", "main": {"id": "OjAEo1wgGTM", "title": "【樂樂探險去】台灣有火山嗎？陽明山火山探險", "channel": "樂樂TV", "len": "15:42"}}, {"focus": "台灣特有種", "main": {"id": "lllNjw4ihxU", "title": "《觀霧山椒魚》微視界 #台灣特有種", "channel": "小公視", "len": "3:06"}, "extra": {"id": "nmxkx1q0CMs", "title": "《東方草鴞》微視界 #台灣特有種", "channel": "小公視", "len": "3:04"}}, {"focus": "十三行博物館", "main": {"id": "2PAlZzXVVBw", "title": "【樂樂探險去】十三行博物館有寶藏？尋找神祕人面陶罐", "channel": "樂樂TV", "len": "9:14"}}, {"focus": "奇美博物館", "main": {"id": "9zJ5Wa5WeRs", "title": "【下課花路米博物館大驚奇】奇美博物館", "channel": "小公視", "len": "27:26"}}, {"focus": "台博館", "main": {"id": "Y-4y0MtDyBU", "title": "【樂樂探險去】台博館怎麼玩？國立臺灣博物館AR探險", "channel": "樂樂TV", "len": "13:13"}}, {"focus": "除夕圍爐", "main": {"id": "CIHvTX_vZFE", "title": "【聽故事過節】除夕圍爐的由來、年菜的意思", "channel": "樂樂TV", "len": "6:15"}, "extra": {"id": "vcKfK2464PQ", "title": "【聽故事過節】立春打春牛、二十四節氣", "channel": "樂樂TV", "len": "5:11"}}, {"focus": "科博館", "main": {"id": "pIJsUkSzEV0", "title": "【下課花路米博物館大驚奇】國立自然科學博物館", "channel": "小公視", "len": "25:31"}}, {"focus": "中秋與端午", "main": {"id": "jIfinS_BuNI", "title": "妖果動一動{台灣節慶}中秋節", "channel": "小公視", "len": "2:41"}, "extra": {"id": "Dboc8QZtSCw", "title": "妖果動一動{台灣節慶}五月初五慶端午", "channel": "小公視", "len": "3:01"}}]}</script>
+
+<script>
+/* =========================================================
+   Kai TV — weekly learning video hub with daily rewards
+   Data: embedded JSON (weekdata / channeldata) + localStorage overrides
+   ========================================================= */
+const BASE_WEEK = JSON.parse(document.getElementById('weekdata').textContent);
+const BASE_CHANNELS = JSON.parse(document.getElementById('channeldata').textContent).channels;
+const WEEKEND = (function(){ try{ return JSON.parse(document.getElementById('weekenddata').textContent); }catch(e){ return {zhuyin:[],maths:[],taiwan:[]}; } })();
+const PHONICS = (function(){ try{ return JSON.parse(document.getElementById('phonicsdata').textContent); }catch(e){ return {track:[]}; } })();
+const LS_KEY = 'kaitv:' + BASE_WEEK.weekStart;
+const LS_GLOBAL = 'kaitv:global';
+
+const SUBJ = {
+  'ESL':{c:'var(--esl)',k:'E'}, 'Maths':{c:'var(--maths)',k:'M'}, 'Science':{c:'var(--science)',k:'S'},
+  'Global':{c:'var(--global)',k:'G'}, 'Music':{c:'var(--music)',k:'♪'}, 'Tiếng Việt':{c:'var(--tv)',k:'V'},
+  'Toán':{c:'var(--toan)',k:'T'}, 'Phonics':{c:'#00acc1',k:'🔤'}, '注音':{c:'#c2185b',k:'ㄅ'}, '台灣':{c:'#2e7d32',k:'台'}, 'TN&XH':{c:'var(--tnxh)',k:'X'}, 'Robotics':{c:'var(--robot)',k:'R'}, 'Art':{c:'#6d4c41',k:'A'}
+};
+const DEFAULT_LADDER = [
+  {need:1, text:'貼紙一張 🌈'},
+  {need:3, text:'睡前多講一本故事 📚'},
+  {need:5, text:'週末特別獎勵（和爸媽一起決定）🎁'},
+  {need:7, text:'整週全勤！超級大獎 🏆'}
+];
+
+/* ---------- state ---------- */
+function load(k,d){ try{ return Object.assign({}, d, JSON.parse(localStorage.getItem(k)||'{}')); }catch(e){ return d; } }
+let state = load(LS_KEY, {watched:{}, stars:{}, hidden:{}, added:[], claimedDates:{}});
+let glob  = load(LS_GLOBAL, {pin:'1234', ladder:DEFAULT_LADDER, channels:[], brand:'Kai TV', threshold:0.9});
+if(!Array.isArray(state.added)) state.added=[];
+// 課表 JSON 可預先標記整天完成（家長補登），所有裝置載入時套用，不會覆蓋既有進度
+(function seed(){ const done=BASE_WEEK.completed||[]; let ch=false;
+  for(const d of days()){ if(!done.includes(d.date)) continue;
+    for(const v of d.videos){ if(v.core&&!state.watched[v.id]){ state.watched[v.id]=true; ch=true; } }
+    if(!state.stars[d.date]){ state.stars[d.date]=true; state.claimedDates[d.date]=state.claimedDates[d.date]||'seeded'; ch=true; } }
+  if(ch) save(); })();
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); localStorage.setItem(LS_GLOBAL, JSON.stringify(glob)); }
+
+/* ---------- derived data ---------- */
+function days(){
+  const base=[...BASE_WEEK.days, weekendDay(addDays(BASE_WEEK.weekEnd,1),'星期六'), weekendDay(addDays(BASE_WEEK.weekEnd,2),'星期日')];
+  return base.map(d=>{
+    const extra = state.added.filter(a=>a.date===d.date);
+    const ph = d.isWeekend ? null : phonicsFor(d.date); const phv = ph ? ph.videos.filter(v=>!d.videos.some(x=>x.id===v.id)) : [];
+    const videos = [...phv, ...d.videos, ...extra].filter(v=>!state.hidden[v.id]);
+    return {...d, videos, phonics: ph};
+  });
+}
+// 每日自然發音：從 PHONICS.startDate 起，每個上課日（一～五）推進一步
+function schoolDayIndex(iso){ if(!PHONICS.startDate) return -1; const a=new Date(PHONICS.startDate+'T00:00:00'), b=new Date(iso+'T00:00:00'); if(b<a) return -1; let n=0; for(let d=new Date(a); d<b; d.setDate(d.getDate()+1)){ const w=d.getDay(); if(w>=1&&w<=5) n++; } return n; }
+function phonicsFor(iso){ const i=schoolDayIndex(iso); if(i<0||i>=PHONICS.track.length) return null; const st=PHONICS.track[i]; const mk=(v,core)=>({...v, subject:'Phonics', core, phonics:true, note:(core?'第 '+(i+1)+' 步 · '+st.stage+' · ':'加練 · ')+st.focus}); const out=[mk(st.main,true)]; if(st.extra) out.push(mk(st.extra,false)); return {step:i+1,total:PHONICS.track.length,stage:st.stage,focus:st.focus,videos:out}; }
+// 週末：從 WEEKEND.startDate 起每個週六／日推進一步（注音＋數學＋台灣人文）
+function weekendIndex(iso){ if(!WEEKEND.startDate) return -1; const a=new Date(WEEKEND.startDate+'T00:00:00'), b=new Date(iso+'T00:00:00'); if(b<a) return -1; let n=0; for(let d=new Date(a); d<b; d.setDate(d.getDate()+1)){ const w=d.getDay(); if(w===0||w===6) n++; } return n; }
+function weekendDay(iso,label){ const i=weekendIndex(iso); const vids=[]; const topics=[];
+  const add=(track,subj,tag)=>{ const st=track[i]; if(!st) return; topics.push(tag+'：'+st.focus); vids.push({...st.main,subject:subj,core:true,weekend:true,note:tag+' · '+st.focus}); if(st.extra) vids.push({...st.extra,subject:subj,core:false,weekend:true,note:'加看 · '+st.focus}); };
+  if(i>=0){ add(WEEKEND.zhuyin||[],'注音','注音符號'); add(WEEKEND.maths||[],'Maths','數學'); add(WEEKEND.taiwan||[],'台灣','台灣人文'); }
+  return {date:iso,label,topics:topics.length?['週末加油站 ☀️',...topics]:['週末加油站 ☀️','本週末沒有安排'],videos:vids,isWeekend:true,weekendStep:i+1}; }
+function addDays(iso,n){ const d=new Date(iso+'T00:00:00'); d.setDate(d.getDate()+n); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function allChannels(){ return [...BASE_CHANNELS, ...(glob.channels||[])]; }
+function findVideo(id){ for(const d of days()){ const v=d.videos.find(x=>x.id===id); if(v) return {v,d}; } return null; }
+function coreOf(d){ return d.videos.filter(v=>v.core); }
+function coreDone(d){ const c=coreOf(d); return c.length>0 && c.every(v=>state.watched[v.id]); }
+function starTotal(){ return Object.values(state.stars).filter(Boolean).length; }
+function starAllTime(){ let n=0; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(!/^kaitv:\d{4}-/.test(k)) continue; const v=JSON.parse(localStorage.getItem(k)||'{}'); n+=Object.values(v.stars||{}).filter(Boolean).length; } }catch(e){} return Math.max(n,starTotal()); }
+function todayISO(){ const t=new Date(); return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'); }
+function defaultDay(){ const t=todayISO(); const d=days().find(x=>x.date===t); if(d) return d.date; if(t<BASE_WEEK.weekStart) return BASE_WEEK.days[0].date; if(t>addDays(BASE_WEEK.weekEnd,2)) return addDays(BASE_WEEK.weekEnd,2); return BASE_WEEK.days[0].date; }
+function fmtDate(iso){ const [y,m,d]=iso.split('-'); return `${+m}/${+d}`; }
+function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.remove('hidden'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.add('hidden'),2200); }
+function subj(v){ return SUBJ[v.subject]||{c:'#555',k:'?'}; }
+function thumb(id){ return `https://i.ytimg.com/vi/${id}/mqdefault.jpg`; }
+
+/* ---------- routing ---------- */
+let route = {page:'day', date:defaultDay(), vid:null, ch:null};
+function go(r){ route={...route,...r}; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+/* ---------- render: nav ---------- */
+function renderNav(){
+  const nav=document.getElementById('nav'); const t=todayISO();
+  let h='<h4>本週課程</h4>';
+  for(const d of days()){
+    const done=state.stars[d.date]; const c=coreOf(d).filter(v=>state.watched[v.id]).length;
+    h+=`<div class="navitem ${route.page==='day'&&route.date===d.date?'active':''} ${d.date===t?'today':''}" data-day="${d.date}">
+      <span class="ico">${d.isWeekend?'☀️':'📅'}</span><span>${esc(d.label)} <span class="small">${fmtDate(d.date)}</span></span>
+      <span class="badge ${done?'done':''}">${done?'⭐':c+'/'+coreOf(d).length}</span></div>`;
+  }
+  h+=`<div class="navitem ${route.page==='rewards'?'active':''}" data-page="rewards"><span class="ico">🏆</span><span>我的獎勵</span><span class="badge done">${starTotal()}⭐</span></div>`;
+  h+='<h4>延伸頻道</h4>';
+  for(const ch of allChannels()){
+    h+=`<div class="navitem ${route.page==='channel'&&route.ch===ch.channelId?'active':''}" data-ch="${esc(ch.channelId)}"><span class="chdot" style="background:${ch.color||'#555'}">${esc(ch.name[0])}</span><span>${esc(ch.name)}</span></div>`;
+  }
+  nav.innerHTML=h;
+  nav.querySelectorAll('[data-day]').forEach(e=>e.onclick=()=>go({page:'day',date:e.dataset.day}));
+  nav.querySelectorAll('[data-page]').forEach(e=>e.onclick=()=>go({page:e.dataset.page}));
+  nav.querySelectorAll('[data-ch]').forEach(e=>e.onclick=()=>go({page:'channel',ch:e.dataset.ch}));
+  document.getElementById('starCount').textContent=starTotal();
+  document.getElementById('brandName').textContent=glob.brand||'Kai TV';
+  document.getElementById('weekLabel').textContent=`${BASE_WEEK.className} · ${fmtDate(BASE_WEEK.weekStart)}–${fmtDate(BASE_WEEK.weekEnd)}`;
+}
+
+/* ---------- render: card ---------- */
+function card(v){
+  const s=subj(v); const w=state.watched[v.id];
+  return `<div class="card ${v.core?'core':''}" data-vid="${esc(v.id)}">
+    <div class="thumb"><img loading="lazy" src="${thumb(v.id)}" alt="">
+      <span class="tag" style="background:${s.c}">${esc(v.subject)}</span>
+      ${v.core?'<span class="corebadge">今日任務</span>':''}
+      <span class="len">${esc(v.len||'')}</span>
+      ${w?'<div class="done"><span>✅</span></div>':''}</div>
+    <div class="meta"><div class="av" style="background:${s.c}">${esc((v.channel||'?')[0])}</div>
+      <div><div class="t">${esc(v.title)}</div><div class="c">${esc(v.channel||'')}</div>${v.note?`<div class="n">💡 ${esc(v.note)}</div>`:''}</div></div>
+  </div>`;
+}
+
+/* ---------- render: day page ---------- */
+function renderDay(){
+  const d=days().find(x=>x.date===route.date)||days()[0];
+  const phIds=new Set((d.phonics?d.phonics.videos:[]).map(v=>v.id));
+  const core=coreOf(d).filter(v=>!phIds.has(v.id)), bonus=d.videos.filter(v=>!v.core&&!phIds.has(v.id));
+  const phList=d.videos.filter(v=>phIds.has(v.id));
+  const allCore=coreOf(d);
+  const doneN=allCore.filter(v=>state.watched[v.id]).length; const pct=allCore.length?Math.round(doneN/allCore.length*100):0;
+  const got=state.stars[d.date]; const ready=coreDone(d)&&!got;
+  let h=`<div class="pagehead"><h1>${esc(d.label)} <span class="sub">${fmtDate(d.date)}</span></h1><span class="sub">看完「今日任務」就能拿到今天的 ⭐</span></div>`;
+  h+=`<div class="chips">${(d.topics||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`;
+  h+=`<div class="progress"><b>今日任務 ${doneN}/${allCore.length}</b><div class="bar"><i style="width:${pct}%"></i></div>
+       ${got?'<b style="color:var(--star)">⭐ 今天的星星拿到了！</b>':ready?'<button class="claim" id="claimBtn">🎉 領取星星！</button>':'<span class="small">全部看完就能領星星</span>'}</div>`;
+  if(phList.length) h+=`<h3 class="sec">🔤 每日自然發音 <small>第 ${d.phonics.step}/${d.phonics.total} 步 · ${esc(d.phonics.stage)} · ${esc(d.phonics.focus)}</small></h3><div class="grid">${phList.map(card).join('')}</div>`;
+  h+=`<h3 class="sec">📌 今日任務 <small>${core.length} 部</small></h3><div class="grid">${core.map(card).join('')}</div>`;
+  if(bonus.length) h+=`<h3 class="sec">🎁 延伸觀賞 <small>看完任務後可以多看，不計入星星</small></h3><div class="grid">${bonus.map(card).join('')}</div>`;
+  document.getElementById('main').innerHTML=h;
+  bindCards(); const cb=document.getElementById('claimBtn'); if(cb) cb.onclick=()=>claimStar(d.date);
+}
+function bindCards(){ document.querySelectorAll('[data-vid]').forEach(e=>e.onclick=()=>go({page:'watch',vid:e.dataset.vid})); }
+
+/* ---------- render: watch page ---------- */
+let yt=null, pollTimer=null, ytReady=false;
+window.onYouTubeIframeAPIReady=()=>{ ytReady=true; if(route.page==='watch') mountPlayer(); };
+(function loadAPI(){ const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s); })();
+
+function renderWatch(){
+  const f=findVideo(route.vid); if(!f){ go({page:'day'}); return; }
+  const {v,d}=f; const s=subj(v); const w=state.watched[v.id];
+  const list=d.videos.filter(x=>x.id!==v.id&&x.core);
+  let h=`<div class="player"><div>
+    <div class="frame"><div id="ytp"></div><div class="topblock" title=""></div>
+      <div id="pausecover" class="pausecover hidden"><button class="bigplay" id="resumeBtn">▶</button><div class="small" style="color:#fff">按一下繼續</div></div>
+      <div id="endcover" class="endcover hidden"></div></div>
+    <div class="prow" style="margin-top:10px"><button class="btn primary" id="bigBtn">🔽 縮小</button><button class="btn" id="exitBig">← 回到 ${esc(d.label)}</button><span class="small">放大是在這個頁面裡放大，不會跳出 Kai TV</span></div>
+    <div class="ptitle">${esc(v.title)}</div>
+    <div class="prow"><div class="av" style="background:${s.c}">${esc((v.channel||'?')[0])}</div><div><b style="color:#fff">${esc(v.channel||'')}</b><br>${esc(v.subject)} · ${esc(d.label)} ${v.core?'· <span style="color:var(--star)">今日任務</span>':'· 延伸觀賞'}</div>
+      <div class="spacer"></div><button class="btn" id="backBtn">← 回到 ${esc(d.label)}</button></div>
+    ${v.note?`<div class="prow" style="margin-top:8px;color:#ffcf7a">💡 ${esc(v.note)}</div>`:''}
+    <div class="watchbar"><span class="st ${w?'ok':''}" id="wstat">${w?'✅ 已看完':'▶ 播放中…'}</span><div class="bar"><i id="wbar" style="width:${w?100:0}%"></i></div><span class="small" id="wpct">${w?'100%':'0%'}</span></div>
+  </div>
+  <div class="uplist"><h3 class="sec" style="margin-top:0">📌 ${esc(d.label)}的任務</h3>
+    ${list.map(x=>`<div class="item" data-vid="${esc(x.id)}"><div class="thumb"><img loading="lazy" src="${thumb(x.id)}" alt="">${state.watched[x.id]?'<span class="done-mini">✅</span>':''}</div><div><div class="t">${esc(x.title)}</div><div class="c">${esc(x.channel||'')} · ${esc(x.len||'')} </div></div></div>`).join('')}
+    ${list.length?'':'<p class="small">今天的任務只有這一部！</p>'}
+  </div></div>`;
+  document.getElementById('main').innerHTML=h;
+  bindCards(); document.getElementById('backBtn').onclick=()=>go({page:'day',date:d.date});
+  document.getElementById('exitBig').onclick=()=>go({page:'day',date:d.date});
+  document.getElementById('bigBtn').onclick=toggleBig;
+  document.getElementById('resumeBtn').onclick=()=>{ if(yt&&yt.playVideo) yt.playVideo(); hidePause(); };
+  document.body.classList.add('big'); mountPlayer();
+}
+function destroyPlayer(){ clearInterval(pollTimer); pollTimer=null; if(yt&&yt.destroy){ try{yt.destroy();}catch(e){} } yt=null; }
+function mountPlayer(){
+  if(!ytReady||route.page!=='watch'||!document.getElementById('ytp')) return;
+  destroyPlayer();
+  yt=new YT.Player('ytp',{videoId:route.vid, host:'https://www.youtube-nocookie.com',
+    playerVars:{rel:0,modestbranding:1,playsinline:1,autoplay:1,iv_load_policy:3,fs:0,disablekb:1},
+    events:{
+      onStateChange:e=>{ if(e.data===YT.PlayerState.ENDED){ markWatched(route.vid); showEnd(); } else if(e.data===YT.PlayerState.PLAYING){ hideEnd(); hidePause(); } else if(e.data===YT.PlayerState.PAUSED){ showPause(); } },
+      onError:e=>showError(e.data)}});
+  pollTimer=setInterval(()=>{
+    if(!yt||!yt.getDuration) return; const dur=yt.getDuration(), cur=yt.getCurrentTime();
+    if(!dur) return; const r=Math.min(1,cur/dur);
+    const b=document.getElementById('wbar'), p=document.getElementById('wpct');
+    if(b&&!state.watched[route.vid]){ b.style.width=Math.round(r*100)+'%'; p.textContent=Math.round(r*100)+'%'; }
+    if(r>=(glob.threshold||0.9)) markWatched(route.vid);
+  },1500);
+}
+function showEnd(){ const c=document.getElementById('endcover'); if(!c) return; const f=findVideo(route.vid); const next=f?f.d.videos.filter(x=>x.core&&!state.watched[x.id]&&x.id!==route.vid)[0]:null;
+  c.classList.remove('hidden'); c.innerHTML=`<div class="big">✅</div><h2>看完了！</h2>${next?`<button class="btn primary" id="nextBtn">▶ 下一部：${esc(next.title)}</button>`:''}<button class="btn" id="againBtn">再看一次</button><button class="btn" id="backBtn2">← 回到 ${esc(f?f.d.label:'')}</button>`;
+  if(next) c.querySelector('#nextBtn').onclick=()=>go({page:'watch',vid:next.id}); c.querySelector('#againBtn').onclick=()=>{ hideEnd(); yt&&yt.seekTo(0); yt&&yt.playVideo(); }; c.querySelector('#backBtn2').onclick=()=>go({page:'day',date:f?f.d.date:route.date}); }
+function showPause(){ const c=document.getElementById('pausecover'); if(!c) return; c.classList.remove('hidden'); }
+function hidePause(){ const c=document.getElementById('pausecover'); if(c) c.classList.add('hidden'); }
+function toggleBig(){ document.body.classList.toggle('big'); const b=document.getElementById('bigBtn'); if(b) b.textContent=document.body.classList.contains('big')?'🔽 縮小':'🔼 放大'; }
+function hideEnd(){ const c=document.getElementById('endcover'); if(c) c.classList.add('hidden'); }
+function showError(code){ const c=document.getElementById('endcover'); if(!c) return; c.classList.remove('hidden');
+  const isFile=location.protocol==='file:';
+  c.innerHTML=`<div class="big">😮</div><h2>這部影片現在不能在這裡播</h2><p>錯誤代碼 ${esc(code)}${isFile?'：請用「啟動KaiTV.bat」開啟網頁（YouTube 不允許從本機檔案直接播放）':''}</p><p><a href="https://www.youtube.com/watch?v=${esc(route.vid)}" target="_blank" rel="noopener">在 YouTube 開啟</a>（請家長陪同）</p>`; }
+function markWatched(id){
+  if(state.watched[id]) return;
+  state.watched[id]=true; save();
+  const st=document.getElementById('wstat'); if(st){ st.textContent='✅ 已看完'; st.classList.add('ok'); }
+  const b=document.getElementById('wbar'); if(b) b.style.width='100%'; const p=document.getElementById('wpct'); if(p) p.textContent='100%';
+  renderNav(); toast('✅ 看完一部！');
+  const f=findVideo(id); if(f&&coreDone(f.d)&&!state.stars[f.d.date]){ setTimeout(()=>{ if(!state.stars[f.d.date]) showClaim(f.d.date); },800); }
+}
+function showClaim(date){
+  const d=days().find(x=>x.date===date);
+  const el=document.createElement('div'); el.className='celebrate';
+  el.innerHTML=`<div class="card2"><div class="big">🌟</div><h2>太棒了！</h2><p>${esc(d.label)}的任務全部完成</p><button class="btn gold" id="claimNow" style="font-size:18px;padding:12px 28px">領取今天的星星 ⭐</button></div>`;
+  document.body.appendChild(el); document.getElementById('claimNow').onclick=()=>{ el.remove(); claimStar(date); };
+}
+function claimStar(date){
+  if(state.stars[date]) return; state.stars[date]=true; state.claimedDates[date]=new Date().toISOString(); save();
+  confetti(); toast('⭐ 拿到星星了！目前共 '+starTotal()+' 顆');
+  const got=starTotal(); const hit=(glob.ladder||[]).find(l=>l.need===got);
+  setTimeout(()=>{ renderNav(); if(hit){ const el=document.createElement('div'); el.className='celebrate';
+    el.innerHTML=`<div class="card2"><div class="big">🎁</div><h2>解鎖獎勵！</h2><p>集滿 ${got} 顆星星：<b>${esc(hit.text)}</b></p><button class="btn primary" id="okR">太好了！</button></div>`;
+    document.body.appendChild(el); document.getElementById('okR').onclick=()=>{ el.remove(); render(); }; } else render(); },600);
+}
+function confetti(){ const colors=['#ffd54a','#ff5252','#40c4ff','#69f0ae','#e040fb','#ffab40'];
+  for(let i=0;i<120;i++){ const c=document.createElement('div'); c.className='confetti'; c.style.left=Math.random()*100+'vw'; c.style.background=colors[i%colors.length]; c.style.animationDuration=(1.8+Math.random()*1.6)+'s'; c.style.animationDelay=(Math.random()*.6)+'s'; c.style.transform=`rotate(${Math.random()*360}deg)`; document.body.appendChild(c); setTimeout(()=>c.remove(),4000); } }
+
+/* ---------- render: rewards ---------- */
+function renderRewards(){
+  const t=todayISO(); const total=starTotal();
+  let streak=0; for(const d of days()){ if(d.date>t) break; if(state.stars[d.date]) streak++; else streak=0; }
+  const watchedN=Object.keys(state.watched).filter(id=>findVideo(id)).length;
+  let h=`<div class="pagehead"><h1>🏆 我的獎勵</h1><span class="sub">每天看完任務影片 → 一顆星星</span></div>`;
+  h+=`<div class="stat"><div class="box"><b>${total} ⭐</b><span>本週星星</span></div><div class="box"><b>${streak} 🔥</b><span>連續天數</span></div><div class="box"><b>${watchedN} 🎬</b><span>看完的影片</span></div><div class="box"><b>${starAllTime()} 🏅</b><span>累計星星（所有週）</span></div></div>`;
+  h+=`<div class="weekrow">${days().map(d=>`<div class="daycard ${state.stars[d.date]?'got':''} ${d.date===t?'today':''}"><div class="d">${esc(d.label)}</div><div class="dt">${fmtDate(d.date)}</div><div class="big">⭐</div><div class="small">${coreOf(d).filter(v=>state.watched[v.id]).length}/${coreOf(d).length} 任務</div></div>`).join('')}</div>`;
+  h+=`<h3 class="sec">🎁 獎勵階梯</h3><div class="ladder">${(glob.ladder||[]).map(l=>`<div class="rung ${total>=l.need?'ok':''}"><span class="need">${l.need} ⭐</span><span>${esc(l.text)}</span>${total>=l.need?'<span class="ok-t">已達成 ✓</span>':`<span class="ok-t" style="color:var(--muted)">還差 ${l.need-total} 顆</span>`}</div>`).join('')}</div>`;
+  document.getElementById('main').innerHTML=h;
+}
+
+/* ---------- render: channel ---------- */
+function renderChannel(){
+  const ch=allChannels().find(c=>c.channelId===route.ch); if(!ch){ go({page:'day'}); return; }
+  const uploads='UU'+ch.channelId.slice(2);
+  let h=`<div class="pagehead"><div class="chdot" style="width:52px;height:52px;font-size:22px;background:${ch.color||'#555'}">${esc(ch.name[0])}</div><h1>${esc(ch.name)}</h1><span class="sub">延伸頻道 · 自由觀賞（不計入星星）</span></div>
+  <div class="frame" style="max-width:960px"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${esc(uploads)}&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <p class="small" style="margin-top:12px">播放器右上角可以展開頻道影片清單。頻道：youtube.com/${esc(ch.handle||'')}</p>`;
+  document.getElementById('main').innerHTML=h;
+}
+
+/* ---------- render root ---------- */
+function render(){
+  if(route.page!=='watch'){ destroyPlayer(); document.body.classList.remove('big'); }
+  renderNav();
+  ({day:renderDay, watch:renderWatch, rewards:renderRewards, channel:renderChannel}[route.page]||renderDay)();
+}
+
+/* ---------- parent mode ---------- */
+document.getElementById('gearBtn').onclick=openPin;
+document.getElementById('logoBtn').onclick=()=>go({page:'day',date:defaultDay()});
+function openPin(){
+  const m=document.createElement('div'); m.className='modal';
+  m.innerHTML=`<div class="box" style="width:360px;text-align:center"><h2>家長設定 🔒</h2><p class="small">請輸入 4 位數 PIN</p><input class="pin" id="pinIn" type="password" inputmode="numeric" maxlength="4" autofocus><div class="frow" style="justify-content:center;margin-top:14px"><button class="btn" id="pinCancel">取消</button><button class="btn primary" id="pinOk">進入</button></div></div>`;
+  document.body.appendChild(m);
+  const inp=m.querySelector('#pinIn'); inp.focus();
+  const ok=()=>{ if(inp.value===(glob.pin||'1234')){ m.remove(); openParent(); } else { inp.value=''; toast('PIN 不正確'); } };
+  m.querySelector('#pinOk').onclick=ok; inp.onkeydown=e=>{ if(e.key==='Enter') ok(); }; m.querySelector('#pinCancel').onclick=()=>m.remove();
+}
+function parseYT(u){ u=(u||'').trim(); if(/^[\w-]{11}$/.test(u)) return u; const m=u.match(/(?:v=|youtu\.be\/|\/embed\/|\/shorts\/)([\w-]{11})/); return m?m[1]:null; }
+function openParent(){
+  const m=document.createElement('div'); m.className='modal'; document.body.appendChild(m);
+  const draw=()=>{
+    const dayOpts=days().map(d=>`<option value="${d.date}">${esc(d.label)} ${fmtDate(d.date)}</option>`).join('');
+    const subjOpts=Object.keys(SUBJ).map(s=>`<option>${s}</option>`).join('');
+    const allV=[]; for(const d of BASE_WEEK.days){ for(const v of d.videos) allV.push({...v,date:d.date,base:true}); } for(const a of state.added) allV.push({...a,base:false});
+    m.innerHTML=`<div class="box">
+      <div style="display:flex;align-items:center"><h2 style="margin:0">⚙️ 家長後台</h2><div class="spacer"></div><button class="btn" id="pClose">關閉</button></div>
+      <p class="small">本週：${esc(BASE_WEEK.weekStart)} ～ ${esc(BASE_WEEK.weekEnd)}　來源：${esc(BASE_WEEK.source||'')}</p>
+
+      <h3>➕ 新增影片到某一天</h3>
+      <div class="frow"><input type="url" id="aUrl" placeholder="貼上 YouTube 網址或影片 ID"><select id="aDay">${dayOpts}</select><select id="aSubj">${subjOpts}</select></div>
+      <div class="frow"><input type="text" id="aTitle" placeholder="標題（留空會自動抓）"><input type="text" id="aCh" placeholder="頻道（可留空）" style="min-width:160px"><input type="text" id="aNote" placeholder="給孩子的小提示（可留空）"><label><input type="checkbox" id="aCore"> 列為今日任務</label><button class="btn primary" id="aAdd">新增</button></div>
+
+      <h3>🎬 本週影片（勾選＝已看完；🙈＝暫時隱藏）</h3>
+      <div class="vlist">${allV.map(v=>`<div class="row ${state.hidden[v.id]?'hid':''}"><input type="checkbox" data-w="${esc(v.id)}" ${state.watched[v.id]?'checked':''}><span class="small" style="min-width:52px">${fmtDate(v.date)}</span><span class="small" style="min-width:64px">${esc(v.subject)}</span><span class="t" title="${esc(v.title)}">${v.core?'📌 ':''}${esc(v.title)}</span><button class="btn" style="padding:2px 8px;font-size:12px" data-h="${esc(v.id)}">${state.hidden[v.id]?'顯示':'🙈'}</button>${v.base?'':`<button class="btn" style="padding:2px 8px;font-size:12px" data-del="${esc(v.id)}">刪除</button>`}</div>`).join('')}</div>
+
+      <h3>📺 延伸頻道</h3>
+      <div class="frow"><input type="text" id="cName" placeholder="頻道名稱" style="min-width:140px"><input type="text" id="cId" placeholder="頻道 ID（UC 開頭 24 碼）" style="min-width:260px"><input type="color" id="cColor" value="#546e7a"><button class="btn primary" id="cAdd">新增頻道</button></div>
+      <div class="small">目前：${allChannels().map(c=>esc(c.name)).join('、')}　<span class="small">（找頻道 ID：頻道頁 → 更多 → 分享頻道 → 複製頻道 ID）</span></div>
+      ${(glob.channels||[]).length?`<div class="frow">${glob.channels.map((c,i)=>`<button class="btn" data-cdel="${i}">移除 ${esc(c.name)}</button>`).join('')}</div>`:''}
+
+      <h3>🎁 獎勵階梯</h3>
+      ${(glob.ladder||[]).map((l,i)=>`<div class="frow"><input type="number" min="1" max="5" value="${l.need}" data-ln="${i}" style="width:70px"> ⭐ <input type="text" value="${esc(l.text)}" data-lt="${i}" style="min-width:320px"></div>`).join('')}
+      <div class="frow"><button class="btn" id="ladderSave">儲存獎勵</button><span class="small">星星數相同會在領星時立刻彈出獎勵畫面</span></div>
+
+      <h3>🔧 其他設定</h3>
+      <div class="frow"><label>名稱 <input type="text" id="gBrand" value="${esc(glob.brand||'Kai TV')}" style="min-width:120px"></label><label>PIN <input type="text" id="gPin" value="${esc(glob.pin||'1234')}" maxlength="4" style="width:80px"></label><label>看完判定 <select id="gThr">${[0.8,0.9,0.95,1].map(x=>`<option value="${x}" ${(glob.threshold||0.9)==x?'selected':''}>${Math.round(x*100)}%</option>`).join('')}</select></label><button class="btn" id="gSave">儲存</button></div>
+      <h3>🔁 跨裝置同步（同步碼）</h3>
+      <p class="small">星星與觀看紀錄存在各裝置的瀏覽器裡，彼此不互通。要把進度帶到另一台：這裡「複製同步碼」→ 到另一台的家長後台貼上「匯入」。匯入採合併（只增不減）。</p>
+      <div class="frow"><button class="btn primary" id="syncOut">📋 複製同步碼</button><input type="text" id="syncIn" placeholder="貼上另一台的同步碼" style="min-width:300px"><button class="btn" id="syncApply">匯入合併</button></div>
+      <div class="frow"><span class="small">整天補登：</span>${days().map(d=>`<button class="btn" data-dayall="${d.date}">${esc(d.label)} 全部完成</button>`).join('')}</div>
+      <div class="frow"><button class="btn" id="expBtn">📤 匯出本週設定 JSON</button><button class="btn red" id="resetBtn">🧹 重設本週進度（星星與觀看紀錄）</button></div>
+      <textarea id="expOut" class="hidden" readonly></textarea>
+    </div>`;
+    m.querySelector('#pClose').onclick=()=>{ m.remove(); render(); };
+    m.querySelector('#aAdd').onclick=async()=>{
+      const id=parseYT(m.querySelector('#aUrl').value); if(!id){ toast('看不懂這個網址'); return; }
+      let title=m.querySelector('#aTitle').value.trim(), ch=m.querySelector('#aCh').value.trim();
+      if(!title||!ch){ try{ const r=await fetch('https://noembed.com/embed?url=https://www.youtube.com/watch?v='+id); const j=await r.json(); title=title||j.title||id; ch=ch||j.author_name||''; }catch(e){ title=title||id; } }
+      state.added.push({id,date:m.querySelector('#aDay').value,subject:m.querySelector('#aSubj').value,title,channel:ch,note:m.querySelector('#aNote').value.trim(),core:m.querySelector('#aCore').checked,len:''});
+      save(); toast('已新增'); draw();
+    };
+    m.querySelectorAll('[data-w]').forEach(e=>e.onchange=()=>{ if(e.checked) state.watched[e.dataset.w]=true; else delete state.watched[e.dataset.w]; save(); });
+    m.querySelectorAll('[data-h]').forEach(e=>e.onclick=()=>{ if(state.hidden[e.dataset.h]) delete state.hidden[e.dataset.h]; else state.hidden[e.dataset.h]=true; save(); draw(); });
+    m.querySelectorAll('[data-del]').forEach(e=>e.onclick=()=>{ state.added=state.added.filter(a=>a.id!==e.dataset.del); save(); draw(); });
+    m.querySelector('#cAdd').onclick=()=>{ const n=m.querySelector('#cName').value.trim(), id=m.querySelector('#cId').value.trim(); if(!n||!/^UC[\w-]{22}$/.test(id)){ toast('請輸入名稱與正確的頻道 ID'); return; } glob.channels=glob.channels||[]; glob.channels.push({name:n,channelId:id,color:m.querySelector('#cColor').value,handle:''}); save(); draw(); };
+    m.querySelectorAll('[data-cdel]').forEach(e=>e.onclick=()=>{ glob.channels.splice(+e.dataset.cdel,1); save(); draw(); });
+    m.querySelector('#ladderSave').onclick=()=>{ glob.ladder=(glob.ladder||[]).map((l,i)=>({need:+m.querySelector(`[data-ln="${i}"]`).value||l.need,text:m.querySelector(`[data-lt="${i}"]`).value})); save(); toast('獎勵已儲存'); };
+    m.querySelector('#gSave').onclick=()=>{ glob.brand=m.querySelector('#gBrand').value.trim()||'Kai TV'; const p=m.querySelector('#gPin').value.trim(); if(/^\d{4}$/.test(p)) glob.pin=p; glob.threshold=+m.querySelector('#gThr').value; save(); renderNav(); toast('已儲存'); };
+    m.querySelector('#syncOut').onclick=async()=>{ const code=btoa(unescape(encodeURIComponent(JSON.stringify({w:BASE_WEEK.weekStart,watched:state.watched,stars:state.stars})))); try{ await navigator.clipboard.writeText(code); toast('同步碼已複製'); }catch(e){ const out=m.querySelector('#expOut'); out.classList.remove('hidden'); out.value=code; out.select(); toast('請手動複製下方文字'); } };
+    m.querySelector('#syncApply').onclick=()=>{ try{ const j=JSON.parse(decodeURIComponent(escape(atob(m.querySelector('#syncIn').value.trim())))); if(j.w!==BASE_WEEK.weekStart){ toast('這是別週的同步碼'); return; } Object.assign(state.watched,j.watched||{}); Object.assign(state.stars,j.stars||{}); save(); toast('已合併'); draw(); renderNav(); }catch(e){ toast('同步碼格式不正確'); } };
+    m.querySelectorAll('[data-dayall]').forEach(e=>e.onclick=()=>{ const d=days().find(x=>x.date===e.dataset.dayall); for(const v of d.videos) if(v.core) state.watched[v.id]=true; state.stars[d.date]=true; state.claimedDates[d.date]=state.claimedDates[d.date]||new Date().toISOString(); save(); toast(d.label+' 已標記完成'); draw(); renderNav(); });
+    m.querySelector('#expBtn').onclick=()=>{ const out=m.querySelector('#expOut'); out.classList.remove('hidden'); out.value=JSON.stringify({week:BASE_WEEK.weekStart,progress:state,settings:glob},null,2); out.select(); try{ document.execCommand('copy'); toast('已複製到剪貼簿'); }catch(e){} };
+    m.querySelector('#resetBtn').onclick=()=>{ if(m.querySelector('#resetBtn').dataset.sure){ state.watched={}; state.stars={}; state.claimedDates={}; save(); toast('已重設'); draw(); } else { m.querySelector('#resetBtn').dataset.sure='1'; m.querySelector('#resetBtn').textContent='再按一次確認重設'; } };
+  };
+  draw();
+}
+
+render();
+</script>
+</body>
+</html>
