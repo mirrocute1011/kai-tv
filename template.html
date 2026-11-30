@@ -266,6 +266,8 @@ function fmtDate(iso){ const [y,m,d]=iso.split('-'); return `${+m}/${+d}`; }
 function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.remove('hidden'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.add('hidden'),2200); }
 function subj(v){ return SUBJ[v.subject]||{c:'#555',k:'?'}; }
+function secOf(l){ if(!l) return 0; const p=l.split(':').map(Number); return p.length===2?p[0]*60+p[1]:p[0]*3600+p[1]*60+p[2]; }
+function minsOf(list){ return Math.round(list.reduce((a,v)=>a+secOf(v.len),0)/60); }
 function thumb(id){ return `https://i.ytimg.com/vi/${id}/mqdefault.jpg`; }
 
 /* ---------- routing ---------- */
@@ -319,7 +321,7 @@ function renderDay(){
   const allCore=coreOf(d);
   const doneN=allCore.filter(v=>state.watched[v.id]).length; const pct=allCore.length?Math.round(doneN/allCore.length*100):0;
   const got=state.stars[d.date]; const ready=coreDone(d)&&!got;
-  let h=`<div class="pagehead"><h1>${esc(d.label)} <span class="sub">${fmtDate(d.date)}</span></h1><span class="sub">看完「今日任務」就能拿到今天的 ⭐</span></div>`;
+  let h=`<div class="pagehead"><h1>${esc(d.label)} <span class="sub">${fmtDate(d.date)}</span></h1><span class="sub">看完「今日任務」就能拿到今天的 ⭐</span><span class="chip">⏱ 任務約 ${minsOf(allCore)} 分 · 全部約 ${minsOf(d.videos)} 分</span></div>`;
   h+=`<div class="chips">${(d.topics||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`;
   h+=`<div class="progress"><b>今日任務 ${doneN}/${allCore.length}</b><div class="bar"><i style="width:${pct}%"></i></div>
        ${got?'<b style="color:var(--star)">⭐ 今天的星星拿到了！</b>':ready?'<button class="claim" id="claimBtn">🎉 領取星星！</button>':'<span class="small">全部看完就能領星星</span>'}</div>`;
