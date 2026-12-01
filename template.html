@@ -108,6 +108,8 @@ body.big .prow{justify-content:center}
 .btn:hover{background:#2c2c2c}
 .btn.primary{background:#fff;color:#111;border-color:#fff}
 .btn.red{background:var(--red);border-color:var(--red)}
+/* 速度鍵 */
+.btn.spd{padding:6px 12px;font-size:13px}
 .btn.gold{background:var(--star);color:#222;border-color:var(--star)}
 .uplist .item{display:flex;gap:10px;padding:6px 0;cursor:pointer;border-radius:8px}
 .uplist .item:hover{background:var(--panel2)}
@@ -224,7 +226,7 @@ const DEFAULT_LADDER = [
 /* ---------- state ---------- */
 function load(k,d){ try{ return Object.assign({}, d, JSON.parse(localStorage.getItem(k)||'{}')); }catch(e){ return d; } }
 let state = load(LS_KEY, {watched:{}, stars:{}, hidden:{}, added:[], claimedDates:{}});
-let glob  = load(LS_GLOBAL, {pin:'1234', ladder:DEFAULT_LADDER, channels:[], brand:'Kai TV', threshold:0.9});
+let glob  = load(LS_GLOBAL, {pin:'1234', ladder:DEFAULT_LADDER, channels:[], brand:'Kai TV', threshold:0.9, speed:1});
 if(!Array.isArray(state.added)) state.added=[];
 // 課表 JSON 可預先標記整天完成（家長補登），所有裝置載入時套用，不會覆蓋既有進度
 (function seed(){ const done=BASE_WEEK.completed||[]; let ch=false;
@@ -346,7 +348,7 @@ function renderWatch(){
     <div class="frame"><div id="ytp"></div><div class="topblock" title=""></div>
       <div id="pausecover" class="pausecover hidden"><button class="bigplay" id="resumeBtn">▶</button><div class="small" style="color:#fff">按一下繼續</div></div>
       <div id="endcover" class="endcover hidden"></div></div>
-    <div class="prow" style="margin-top:10px"><button class="btn primary" id="bigBtn">🔽 縮小</button><button class="btn" id="exitBig">← 回到 ${esc(d.label)}</button><span class="small">放大是在這個頁面裡放大，不會跳出 Kai TV</span></div>
+    <div class="prow" style="margin-top:10px"><span class="small">播放速度</span>${SPEEDS.map(([r,lab])=>`<button class="btn spd ${ (glob.speed||1)===r ? 'primary':''}" data-spd="${r}">${lab}</button>`).join('')}<span style="width:14px"></span><button class="btn primary" id="bigBtn">🔽 縮小</button><button class="btn" id="exitBig">← 回到 ${esc(d.label)}</button><span class="small">放大是在這個頁面裡放大，不會跳出 Kai TV</span></div>
     <div class="ptitle">${esc(v.title)}</div>
     <div class="prow"><div class="av" style="background:${s.c}">${esc((v.channel||'?')[0])}</div><div><b style="color:#fff">${esc(v.channel||'')}</b><br>${esc(v.subject)} · ${esc(d.label)} ${v.core?'· <span style="color:var(--star)">今日任務</span>':'· 延伸觀賞'}</div>
       <div class="spacer"></div><button class="btn" id="backBtn">← 回到 ${esc(d.label)}</button></div>
@@ -361,6 +363,7 @@ function renderWatch(){
   bindCards(); document.getElementById('backBtn').onclick=()=>go({page:'day',date:d.date});
   document.getElementById('exitBig').onclick=()=>go({page:'day',date:d.date});
   document.getElementById('bigBtn').onclick=toggleBig;
+  document.querySelectorAll('[data-spd]').forEach(b=>b.onclick=()=>setSpeed(Number(b.dataset.spd)));
   document.getElementById('resumeBtn').onclick=()=>{ if(yt&&yt.playVideo) yt.playVideo(); hidePause(); };
   document.body.classList.add('big'); mountPlayer();
 }
@@ -371,6 +374,7 @@ function mountPlayer(){
   yt=new YT.Player('ytp',{videoId:route.vid, host:'https://www.youtube-nocookie.com',
     playerVars:{rel:0,modestbranding:1,playsinline:1,autoplay:1,iv_load_policy:3,fs:0,disablekb:1},
     events:{
+      onReady:()=>{ applySpeed(); },
       onStateChange:e=>{ if(e.data===YT.PlayerState.ENDED){ markWatched(route.vid); showEnd(); } else if(e.data===YT.PlayerState.PLAYING){ hideEnd(); hidePause(); } else if(e.data===YT.PlayerState.PAUSED){ showPause(); } },
       onError:e=>showError(e.data)}});
   pollTimer=setInterval(()=>{
@@ -384,6 +388,10 @@ function mountPlayer(){
 function showEnd(){ const c=document.getElementById('endcover'); if(!c) return; const f=findVideo(route.vid); const next=f?f.d.videos.filter(x=>x.core&&!state.watched[x.id]&&x.id!==route.vid)[0]:null;
   c.classList.remove('hidden'); c.innerHTML=`<div class="big">✅</div><h2>看完了！</h2>${next?`<button class="btn primary" id="nextBtn">▶ 下一部：${esc(next.title)}</button>`:''}<button class="btn" id="againBtn">再看一次</button><button class="btn" id="backBtn2">← 回到 ${esc(f?f.d.label:'')}</button>`;
   if(next) c.querySelector('#nextBtn').onclick=()=>go({page:'watch',vid:next.id}); c.querySelector('#againBtn').onclick=()=>{ hideEnd(); yt&&yt.seekTo(0); yt&&yt.playVideo(); }; c.querySelector('#backBtn2').onclick=()=>go({page:'day',date:f?f.d.date:route.date}); }
+const SPEEDS=[[0.5,'🐢 慢'],[0.75,'0.75×'],[1,'1× 正常'],[1.25,'1.25×']];
+function applySpeed(){ const r=glob.speed||1; try{ if(yt&&yt.setPlaybackRate) yt.setPlaybackRate(r); }catch(e){}
+  document.querySelectorAll('[data-spd]').forEach(b=>b.classList.toggle('primary', Number(b.dataset.spd)===r)); }
+function setSpeed(r){ glob.speed=r; save(); applySpeed(); toast(r===1?'速度：正常':'速度：'+r+' 倍（比較慢，聽得比較清楚）'); }
 function showPause(){ const c=document.getElementById('pausecover'); if(!c) return; c.classList.remove('hidden'); }
 function hidePause(){ const c=document.getElementById('pausecover'); if(c) c.classList.add('hidden'); }
 function toggleBig(){ document.body.classList.toggle('big'); const b=document.getElementById('bigBtn'); if(b) b.textContent=document.body.classList.contains('big')?'🔽 縮小':'🔼 放大'; }
@@ -484,7 +492,7 @@ function openParent(){
       <div class="frow"><button class="btn" id="ladderSave">儲存獎勵</button><span class="small">星星數相同會在領星時立刻彈出獎勵畫面</span></div>
 
       <h3>🔧 其他設定</h3>
-      <div class="frow"><label>名稱 <input type="text" id="gBrand" value="${esc(glob.brand||'Kai TV')}" style="min-width:120px"></label><label>PIN <input type="text" id="gPin" value="${esc(glob.pin||'1234')}" maxlength="4" style="width:80px"></label><label>看完判定 <select id="gThr">${[0.8,0.9,0.95,1].map(x=>`<option value="${x}" ${(glob.threshold||0.9)==x?'selected':''}>${Math.round(x*100)}%</option>`).join('')}</select></label><button class="btn" id="gSave">儲存</button></div>
+      <div class="frow"><label>名稱 <input type="text" id="gBrand" value="${esc(glob.brand||'Kai TV')}" style="min-width:120px"></label><label>PIN <input type="text" id="gPin" value="${esc(glob.pin||'1234')}" maxlength="4" style="width:80px"></label><label>預設播放速度 <select id="gSpd">${SPEEDS.map(([r,lab])=>`<option value="${r}" ${(glob.speed||1)===r?'selected':''}>${lab}</option>`).join('')}</select></label><label>看完判定 <select id="gThr">${[0.8,0.9,0.95,1].map(x=>`<option value="${x}" ${(glob.threshold||0.9)==x?'selected':''}>${Math.round(x*100)}%</option>`).join('')}</select></label><button class="btn" id="gSave">儲存</button></div>
       <h3>🔁 跨裝置同步（同步碼）</h3>
       <p class="small">星星與觀看紀錄存在各裝置的瀏覽器裡，彼此不互通。要把進度帶到另一台：這裡「複製同步碼」→ 到另一台的家長後台貼上「匯入」。匯入採合併（只增不減）。</p>
       <div class="frow"><button class="btn primary" id="syncOut">📋 複製同步碼</button><input type="text" id="syncIn" placeholder="貼上另一台的同步碼" style="min-width:300px"><button class="btn" id="syncApply">匯入合併</button></div>
@@ -506,7 +514,7 @@ function openParent(){
     m.querySelector('#cAdd').onclick=()=>{ const n=m.querySelector('#cName').value.trim(), id=m.querySelector('#cId').value.trim(); if(!n||!/^UC[\w-]{22}$/.test(id)){ toast('請輸入名稱與正確的頻道 ID'); return; } glob.channels=glob.channels||[]; glob.channels.push({name:n,channelId:id,color:m.querySelector('#cColor').value,handle:''}); save(); draw(); };
     m.querySelectorAll('[data-cdel]').forEach(e=>e.onclick=()=>{ glob.channels.splice(+e.dataset.cdel,1); save(); draw(); });
     m.querySelector('#ladderSave').onclick=()=>{ glob.ladder=(glob.ladder||[]).map((l,i)=>({need:+m.querySelector(`[data-ln="${i}"]`).value||l.need,text:m.querySelector(`[data-lt="${i}"]`).value})); save(); toast('獎勵已儲存'); };
-    m.querySelector('#gSave').onclick=()=>{ glob.brand=m.querySelector('#gBrand').value.trim()||'Kai TV'; const p=m.querySelector('#gPin').value.trim(); if(/^\d{4}$/.test(p)) glob.pin=p; glob.threshold=+m.querySelector('#gThr').value; save(); renderNav(); toast('已儲存'); };
+    m.querySelector('#gSave').onclick=()=>{ glob.brand=m.querySelector('#gBrand').value.trim()||'Kai TV'; const p=m.querySelector('#gPin').value.trim(); if(/^\d{4}$/.test(p)) glob.pin=p; glob.threshold=+m.querySelector('#gThr').value; glob.speed=+m.querySelector('#gSpd').value; save(); renderNav(); toast('已儲存'); };
     m.querySelector('#syncOut').onclick=async()=>{ const code=btoa(unescape(encodeURIComponent(JSON.stringify({w:BASE_WEEK.weekStart,watched:state.watched,stars:state.stars})))); try{ await navigator.clipboard.writeText(code); toast('同步碼已複製'); }catch(e){ const out=m.querySelector('#expOut'); out.classList.remove('hidden'); out.value=code; out.select(); toast('請手動複製下方文字'); } };
     m.querySelector('#syncApply').onclick=()=>{ try{ const j=JSON.parse(decodeURIComponent(escape(atob(m.querySelector('#syncIn').value.trim())))); if(j.w!==BASE_WEEK.weekStart){ toast('這是別週的同步碼'); return; } Object.assign(state.watched,j.watched||{}); Object.assign(state.stars,j.stars||{}); save(); toast('已合併'); draw(); renderNav(); }catch(e){ toast('同步碼格式不正確'); } };
     m.querySelectorAll('[data-dayall]').forEach(e=>e.onclick=()=>{ const d=days().find(x=>x.date===e.dataset.dayall); for(const v of d.videos) if(v.core) state.watched[v.id]=true; state.stars[d.date]=true; state.claimedDates[d.date]=state.claimedDates[d.date]||new Date().toISOString(); save(); toast(d.label+' 已標記完成'); draw(); renderNav(); });
