@@ -1,0 +1,68 @@
+{
+  "weekStart": "2026-12-07",
+  "weekEnd": "2026-12-11",
+  "className": "1A2",
+  "source": "1A2_PHIẾU BÁO BÀI_TUẦN TỪ 08.12.2026 ĐẾN 11.12.2026.pdf（標題日期疑為誤植，表內為週一至週五五天）",
+  "completed": [],
+  "days": [
+    {
+      "date": "2026-12-07",
+      "label": "星期一",
+      "topics": ["ESL 5.3 古人怎麼量長度：measure / finger / hand / footstep / centimetre", "Maths 5.3 乘法：equal groups、array", "Tiếng Việt Bài 71 ươc ươt", "Toán 複習、Music 期末測驗"],
+      "videos": [
+        {"id":"x1IBA-zPU18","subject":"ESL","title":"Why Do We Measure? History of Measuring for Kids","channel":"ThinkaMaJigger","len":"3:19","core":true,"note":"古人用手、腳掌量東西"},
+        {"id":"JjKhSyUVFBI","subject":"ESL","title":"Tall and Short | Measurement Song","channel":"Jack Hartmann","len":"3:10","core":true,"note":"描述用形容詞 tall / short / long"},
+        {"id":"QphXFi30aFk","subject":"Maths","title":"Multiplication with Arrays","channel":"Tutoring Hour","len":"3:45","core":true,"note":"array：排成幾排幾個"},
+        {"id":"bz5LeqQ5Kn8","subject":"Tiếng Việt","title":"Tiếng Việt 1 KNTT Bài 71: ươc ươt","channel":"Lớp Cô Giang","len":"10:04","core":true},
+        {"id":"613MZgTAA2g","subject":"Maths","title":"Arrays for Kids | What are multiplication arrays?","channel":"Doodles and Digits","len":"4:42","core":false},
+        {"id":"q8o7n-A0SC0","subject":"Maths","title":"Nonstandard Measurement: Using Paper Clips to Measure","channel":"Teaching Without Frills","len":"1:51","core":false,"note":"用迴紋針當尺"}
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "label": "星期二",
+      "topics": ["Science 3.4 測試材料：waterproof / absorbent / block graph", "Global 3.1 運動時的感覺 active & healthy", "Tiếng Việt Bài 72 ươm ươp", "體育期末測驗"],
+      "videos": [
+        {"id":"XgjowvVgUOo","subject":"Science","title":"A Waterproof Umbrella | KS1 Science Experiment","channel":"Twinkl Kids TV","len":"0:54","core":true,"note":"哪種布做雨傘最好？"},
+        {"id":"gwM5VM-I3_U","subject":"Science","title":"Absorb & Repel","channel":"Science Delivered!","len":"5:05","core":true,"note":"吸水 absorbent／防水 waterproof"},
+        {"id":"r4Axkh1DwGA","subject":"Science","title":"Block Graphs | KS1 Maths","channel":"Mr Bates Creates","len":"4:53","core":true,"note":"把實驗結果畫成方塊圖"},
+        {"id":"t1zgGJTBups","subject":"Global","title":"Exercise Song - Preschool Movement Songs","channel":"The Kiboomers","len":"2:27","core":true,"note":"Global 3.1：active / healthy"},
+        {"id":"FPJWBgCvq_M","subject":"Tiếng Việt","title":"Tiếng Việt 1 KNTT Bài 72: ươm ươp","channel":"Lớp Cô Giang","len":"11:20","core":true}
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "label": "星期三",
+      "topics": ["ESL 5.3 公分與公尺", "Maths 5.3 乘法表 2", "Science 3.4 讀方塊圖", "Tiếng Việt Bài 73 ươn ương"],
+      "videos": [
+        {"id":"gnDoxsOTpdc","subject":"ESL","title":"Measuring Length in Centimetres","channel":"Matholia","len":"2:01","core":true,"note":"centimetre / metre"},
+        {"id":"AUL_4lzT06I","subject":"Maths","title":"Two Times Table Song | Numberblocks","channel":"CBeebies","len":"4:26","core":true,"note":"2 的乘法表"},
+        {"id":"nDaKJBjZszQ","subject":"Science","title":"Bar Graphs for Kids (Grade 1 and 2)","channel":"Tutoring Hour","len":"4:11","core":true,"note":"看圖回答問題"},
+        {"id":"4ykkpW1afDg","subject":"Tiếng Việt","title":"Tiếng Việt 1 KNTT Bài 73: ươn ương","channel":"Lớp Cô Giang","len":"10:46","core":true},
+        {"id":"KPffpuHYIhc","subject":"Maths","title":"Five Times Table Song | Numberblocks","channel":"CBeebies","len":"4:17","core":false,"note":"5 的乘法表"}
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "label": "星期四",
+      "topics": ["ESL 5.4 不規則過去式：went / saw / came / said / was / ate", "Maths 5.3 乘法表 10", "Tiếng Việt Bài 74 oa oe ＋ 複習"],
+      "videos": [
+        {"id":"vqmws9jOTWE","subject":"ESL","title":"Irregular Past Tense Verbs Song","channel":"Songs for Speech","len":"3:36","core":true,"note":"go→went、see→saw、eat→ate"},
+        {"id":"qOUBcwlnTyc","subject":"ESL","title":"Past Simple Song — Regular & Irregular Verbs","channel":"ABC Buddies","len":"1:09","core":true,"note":"規則與不規則的差別"},
+        {"id":"zGxsCk2ppcI","subject":"Maths","title":"Ten Times Table Song | Numberblocks","channel":"CBeebies","len":"4:34","core":true,"note":"10 的乘法表"},
+        {"id":"mVrxn5CebuU","subject":"Tiếng Việt","title":"Tiếng Việt 1 KNTT Bài 74: oa oe","channel":"Lớp Cô Giang","len":"10:09","core":true},
+        {"id":"pcWBtzTnpb8","subject":"ESL","title":"What did you do? - Easy Dialogue, Role Play","channel":"English Singsing","len":"5:32","core":false,"note":"昨天做了什麼？對話練習"}
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "label": "星期五",
+      "topics": ["ESL 5.4 不規則過去式（續）", "HĐTN Bài 10 在家安全使用物品", "資訊課期末考、Robotics 期末評量", "TN&XH Bài 14 社區主題複習"],
+      "videos": [
+        {"id":"Xj_t_3y6f4Q","subject":"ESL","title":"SING Irregular Verbs | English for Children","channel":"Gogo Lessons","len":"4:11","core":true,"note":"唱著記不規則動詞"},
+        {"id":"ln8yW6au_Yk","subject":"HĐTN","title":"HĐTN lớp 1 - Bài 10 Sử dụng đồ dùng an toàn trong gia đình","channel":"TH Đô thị Sài Đồng","len":"13:25","core":true,"note":"家裡的危險物品：刀、插座、熱水"},
+        {"id":"sC2miwHdBCk","subject":"TN&XH","title":"TNXH lớp 1 - Bài 14 Ôn tập chủ đề cộng đồng địa phương","channel":"10 Phút Học Bài TV","len":"14:24","core":false}
+      ]
+    }
+  ]
+}
